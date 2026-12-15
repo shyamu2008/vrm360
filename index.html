@@ -784,9 +784,26 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-size: 11px;
   line-height: 1.4;
   color: #5C5850;
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   text-align: center;
   flex: 1;
+}
+
+.suite-card__price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 5px 8px;
+  margin: 0 0 10px;
+  border-radius: 7px;
+  background: rgba(197, 160, 89, 0.12);
+  border: 1px solid rgba(166, 130, 62, 0.28);
+  color: #6B501B;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
 }
 
 .suite-card__foot {
@@ -907,7 +924,13 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
   .suite-card__tagline {
     font-size: 10px;
+    margin-bottom: 6px;
+  }
+  .suite-card__price {
+    font-size: 9.5px;
+    padding: 4px 5px;
     margin-bottom: 8px;
+    line-height: 1.25;
   }
   .suite-card__foot {
     padding-top: 8px;
@@ -1427,6 +1450,167 @@ input[type=range]::-moz-range-thumb{
   .finish__r{text-align:left;display:flex;gap:8px;align-items:baseline;padding-left:37px}
 }
 
+/* ═══════════════ EXPLORE SERVICES (WHAT ARE YOU LOOKING FOR?) ═══════════════ */
+.explore{background:var(--silk);padding:96px 0;border-bottom:1px solid var(--line)}
+.exp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.exp-card{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  padding:22px 18px 18px;border-radius:16px;background:var(--cream);
+  border:1px solid var(--line);box-shadow:var(--sh-card);
+  transition:transform .45s var(--ease),border-color .4s,box-shadow .45s,background .4s;
+  min-width:0;
+}
+.exp-card:hover{
+  transform:translateY(-5px);border-color:rgba(166,130,62,.65);background:#FDFBF7;
+  box-shadow:0 26px 50px -28px rgba(43,35,22,.24);
+}
+.exp-card__icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.32);
+  color:var(--gold-dp);margin-bottom:16px;transition:transform .45s var(--ease),background .4s;
+}
+.exp-card:hover .exp-card__icon{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#16120A;transform:scale(1.06)}
+.exp-card__icon svg{width:23px;height:23px}
+.exp-card__title{
+  font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.15;
+  color:var(--ink);margin-bottom:6px;letter-spacing:-.015em;
+}
+.exp-card__rate{font-size:11px;font-weight:600;color:var(--gold-dp);letter-spacing:.02em;margin-bottom:14px}
+.exp-card__cta{
+  margin-top:auto;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px;
+  transition:color .35s,transform .35s var(--ease);
+}
+.exp-card:hover .exp-card__cta{color:var(--gold-dp);transform:translateX(3px)}
+.exp-card::after{
+  content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));transition:width .5s var(--ease);
+}
+.exp-card:hover::after{width:calc(100% - 36px)}
+
+/* Explore Service Detail Modal */
+.exp-scrim{
+  position:fixed;inset:0;z-index:9600;background:rgba(30,29,26,.48);
+  backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.exp-scrim.is-on{opacity:1;pointer-events:auto}
+.exp-modal{
+  position:fixed;inset:0;z-index:9610;display:grid;place-items:center;padding:20px;
+  pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
+}
+.exp-modal.is-open{opacity:1;pointer-events:auto}
+.exp-dialog{
+  width:min(860px,100%);max-height:min(90vh,820px);background:var(--cream);
+  border:1px solid rgba(166,130,62,.38);border-radius:24px;
+  box-shadow:0 40px 100px -30px rgba(24,20,14,.45);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(22px) scale(.98);transition:transform .45s var(--ease);
+}
+.exp-modal.is-open .exp-dialog{transform:none}
+.exp-dialog__top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:24px 28px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#FDFBF7,var(--cream));flex:0 0 auto;
+}
+.exp-dialog__lead{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.exp-dialog__badge-icon{
+  width:48px;height:48px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(135deg,rgba(197,160,89,.22),rgba(223,194,134,.12));
+  border:1px solid rgba(197,160,89,.4);color:var(--gold-dp);
+}
+.exp-dialog__badge-icon svg{width:24px;height:24px}
+.exp-dialog__eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:9.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dp);margin-bottom:5px;
+}
+.exp-dialog__top h3{font-size:clamp(1.65rem,3vw,2.2rem);color:var(--ink);line-height:1.05}
+.exp-dialog__summary{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.exp-dialog__close{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);flex:0 0 auto;
+  display:grid;place-items:center;color:var(--ink);transition:.35s;
+}
+.exp-dialog__close svg{width:16px;height:16px}
+.exp-dialog__close:hover{background:var(--obsidian);color:var(--silk);border-color:var(--obsidian);transform:rotate(90deg)}
+.exp-dialog__body{
+  flex:1 1 auto;overflow-y:auto;padding:22px 28px 26px;display:grid;gap:20px;scrollbar-width:thin;
+}
+.exp-dialog__body::-webkit-scrollbar{width:5px}
+.exp-dialog__body::-webkit-scrollbar-thumb{background:rgba(197,160,89,.42);border-radius:10px}
+.exp-sec-label{
+  font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-dp);margin-bottom:9px;display:block;
+}
+.exp-subtypes{display:flex;flex-wrap:wrap;gap:8px}
+.exp-subpill{
+  padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:#FDFBF7;font-size:11.5px;font-weight:600;color:var(--ink);
+  transition:all .28s var(--ease);
+}
+.exp-subpill:hover{border-color:var(--gold);color:var(--gold-dp)}
+.exp-subpill.is-active{
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  color:#16120A;border-color:transparent;box-shadow:0 8px 20px -8px rgba(158,123,54,.55);
+}
+.exp-subnote{
+  margin-top:10px;padding:10px 14px;border-radius:10px;
+  background:rgba(197,160,89,.09);border:1px solid rgba(197,160,89,.24);
+  font-size:12px;color:var(--ink);line-height:1.5;
+}
+.exp-matrix{display:grid;gap:8px}
+.exp-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 14px;border-radius:12px;background:#FDFBF7;border:1px solid var(--line);
+}
+.exp-row__main{min-width:0;flex:1 1 220px}
+.exp-row__main b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.exp-row__main span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.exp-row__rates{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.exp-rate-pill{
+  font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
+  background:var(--silk-2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;
+}
+.exp-rate-pill.is-hi{
+  background:rgba(197,160,89,.18);border-color:rgba(166,130,62,.45);color:#6B501B;
+}
+.exp-inclusions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.exp-inc{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:10px;
+  background:rgba(245,240,231,.7);border:1px solid var(--line);font-size:12px;color:var(--ink);line-height:1.45;
+}
+.exp-inc svg{width:15px;height:15px;color:var(--gold-dp);flex:0 0 auto;margin-top:2px}
+.exp-dialog__foot{
+  flex:0 0 auto;padding:16px 28px 20px;border-top:1px solid var(--line);
+  background:var(--silk-2);display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.exp-dialog__foot .btn{flex:1 1 190px;padding:14px 20px;font-size:11px}
+.exp-dialog__wa{
+  flex:0 1 auto;padding:14px 18px;font-size:11px;border-radius:999px;
+  background:#1f8a4c;color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.3s;white-space:nowrap;
+}
+.exp-dialog__wa:hover{background:#18733f;transform:translateY(-1px)}
+
+@media(max-width:1060px){
+  .exp-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+@media(max-width:820px){
+  .explore{padding:56px 0}
+  .exp-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .exp-card{padding:15px 12px 14px;border-radius:13px}
+  .exp-card__icon{width:38px;height:38px;border-radius:10px;margin-bottom:11px}
+  .exp-card__icon svg{width:19px;height:19px}
+  .exp-card__title{font-size:16.5px;margin-bottom:4px}
+  .exp-card__rate{font-size:10px;margin-bottom:10px}
+  .exp-card__cta{font-size:8.5px;letter-spacing:.1em}
+  .exp-modal{padding:10px}
+  .exp-dialog{max-height:92vh;border-radius:18px}
+  .exp-dialog__top{padding:18px 18px 14px}
+  .exp-dialog__body{padding:16px 18px 20px;gap:16px}
+  .exp-inclusions{grid-template-columns:1fr}
+  .exp-dialog__foot{padding:14px 18px 16px}
+  .exp-dialog__foot .btn,.exp-dialog__wa{flex:1 1 100%}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
@@ -1627,52 +1811,6 @@ input[type=range]::-moz-range-thumb{
         <li><b>2 yr</b><span>Workmanship warranty</span></li>
       </ul>
     </div>
-
-    <!-- lead capture -->
-    <aside class="lead" id="book" data-hero="7">
-      <div class="lead__head">
-        <span class="lead__pill">Free · No obligation</span>
-        <h3>Book your colour<br><em>consultation</em></h3>
-        <p>A designer visits, measures your walls &amp; ceilings and leaves you with a fixed, itemised quote.</p>
-      </div>
-      <form class="lead__form" id="leadForm" novalidate>
-        <label class="field">
-          <span>Your name</span>
-          <input type="text" name="name" placeholder="Ananya Sharma" required>
-        </label>
-        <label class="field">
-          <span>Mobile / WhatsApp</span>
-          <input type="tel" name="phone" placeholder="+91 90000 00000" required>
-        </label>
-        <label class="field">
-          <span>What are we finishing?</span>
-          <select name="service">
-            <option>Interior Fresh Painting</option>
-            <option>Interior Re-painting</option>
-            <option>Exterior Fresh Painting</option>
-            <option>Exterior Re-painting</option>
-            <option>Wood Polish</option>
-            <option>False Ceiling</option>
-            <option>POP &amp; Gypsum Ceilings</option>
-            <option>Wall Texture</option>
-            <option>Wall Stencil</option>
-            <option>Home Wallpaper</option>
-            <option>Kids Room Wall Decor</option>
-            <option>Modular Kitchen</option>
-            <option>Furniture Work</option>
-            <option>Waterproofing</option>
-            <option>Deep Cleaning</option>
-            <option>Interior Designing</option>
-          </select>
-        </label>
-        <button type="submit" class="btn btn--gold btn--block">Reserve my slot</button>
-        <p class="lead__note">Slots released daily · We reply on WhatsApp within 15 minutes</p>
-        <div class="lead__ok" id="leadOk">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2"/></svg>
-          <div><b>Request received.</b><span>Our design desk will WhatsApp you shortly.</span></div>
-        </div>
-      </form>
-    </aside>
   </div>
 
   <div class="hero__rail" aria-hidden="true">
@@ -1706,6 +1844,111 @@ input[type=range]::-moz-range-thumb{
     <div class="stat reveal">
       <b><span class="count" data-count="4.9" data-dec="1">0</span>★</b>
       <span>Average client rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHAT ARE YOU LOOKING FOR? ══════════════ -->
+<section class="sec explore" id="explore">
+  <div class="wrap">
+    <header class="sec__head sec__head--center">
+      <div class="reveal">
+        <span class="eyebrow"><i></i> EXPLORE SERVICES</span>
+        <h2 class="sec__h2">What are you <em>looking for?</em></h2>
+        <p class="sec__lead sec__lead--center">Select any surface discipline below to view sub-types, verified finish rate cards, process inclusions, and instant site-survey booking.</p>
+      </div>
+    </header>
+
+    <div class="exp-grid" id="exploreGrid">
+      <button type="button" class="exp-card reveal" data-exp-key="interior">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 10V5h12v5H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 7.5h2.5a1.5 1.5 0 0 1 1.5 1.5v2l-8 2.2V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="10.2" y="16" width="3.6" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <h3 class="exp-card__title">Interior Painting</h3>
+        <span class="exp-card__rate">From ₹12 – ₹45 / sq ft</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="exterior">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 20v-5.5h5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="exp-card__title">Exterior Painting</h3>
+        <span class="exp-card__rate">From ₹15 – ₹35 / sq ft</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="texture">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 16l6.5-6.5a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L8 20H4v-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 6.5c2-2 5-2 6 0M15.5 10c1.8-1 3.5-.5 4.5.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="exp-card__title">Texture Painting</h3>
+        <span class="exp-card__rate">From ₹85 – ₹180 / sq ft</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="waterproof">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2S6.5 9.8 6.5 14a5.5 5.5 0 0 0 11 0c0-4.2-5.5-10.8-5.5-10.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.6 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="exp-card__title">Waterproof Painting</h3>
+        <span class="exp-card__rate">Up to 10-Yr Shield</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="ceiling">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 4.5L7.5 8.5M20.5 4.5l-4 4M3.5 19.5l4-4M20.5 19.5l-4-4" stroke="currentColor" stroke-width="1.3"/></svg>
+        </span>
+        <h3 class="exp-card__title">False Ceiling Designs</h3>
+        <span class="exp-card__rate">Starting ₹80 / sq ft</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="wallpaper">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h11a2 2 0 0 1 2 2v12.5a1.5 1.5 0 0 1-3 0V7a2 2 0 0 0-2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="4.5" y="4" width="11.5" height="16" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 9l2.2 2.2L8 13.5M12.5 9l-2.2 2.2 2.2 2.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="exp-card__title">House Wallpaper</h3>
+        <span class="exp-card__rate">₹2,900 / Roll</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="walldesign">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 14l5-4.5 4 3.5 3-2.8 5 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="8.2" r="1.3" fill="currentColor"/></svg>
+        </span>
+        <h3 class="exp-card__title">Wall Design Painting</h3>
+        <span class="exp-card__rate">Custom Feature Walls</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="stencil">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l2.2 5.1 5.3.5-4 3.6 1.2 5.3L12 15.3 7.3 18l1.2-5.3-4-3.6 5.3-.5L12 3.5z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><circle cx="12" cy="11.5" r="2.1" stroke="currentColor" stroke-width="1.3"/></svg>
+        </span>
+        <h3 class="exp-card__title">Stencil Painting</h3>
+        <span class="exp-card__rate">₹120 / sq ft</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="kids">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 3.8L17.5 8l-3 2.7.9 3.9L12 12.6 8.6 14.6l.9-3.9-3-2.7 3.9-1.2L12 3z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M5 19.5c2-2.2 4.5-2.8 7-2.8s5 .6 7 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="exp-card__title">Kids Room Decor</h3>
+        <span class="exp-card__rate">₹250 / sq ft · Low-VOC</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
+
+      <button type="button" class="exp-card reveal" data-exp-key="cleaning">
+        <span class="exp-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v5M9 5.5h6M7 11l1.5-3h7L17 11v7.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17.5 5l.8 1.6 1.7.7-1.7.7-.8 1.6-.8-1.6-1.7-.7 1.7-.7.8-1.6z" fill="currentColor"/></svg>
+        </span>
+        <h3 class="exp-card__title">Deep Cleaning</h3>
+        <span class="exp-card__rate">Home &amp; Post-Paint</span>
+        <span class="exp-card__cta">Explore Matrix <i>→</i></span>
+      </button>
     </div>
   </div>
 </section>
@@ -2311,6 +2554,34 @@ input[type=range]::-moz-range-thumb{
     <span class="foot__fine">Finishes shown are representative. Brand names are property of their respective owners.</span>
   </div>
 </footer>
+
+<!-- ══════════════ EXPLORE SERVICE MODAL ══════════════ -->
+<div class="exp-scrim" id="expScrim" aria-hidden="true"></div>
+<div class="exp-modal" id="exploreModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+  <div class="exp-dialog">
+    <div class="exp-dialog__top">
+      <div class="exp-dialog__lead">
+        <span class="exp-dialog__badge-icon" id="expModalIcon" aria-hidden="true"></span>
+        <div>
+          <span class="exp-dialog__eyebrow" id="expModalEyebrow">EXPLORE SERVICE MATRIX</span>
+          <h3 id="expModalTitle">Service Details</h3>
+          <p class="exp-dialog__summary" id="expModalSummary"></p>
+        </div>
+      </div>
+      <button type="button" class="exp-dialog__close" id="expModalClose" aria-label="Close service explorer">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+
+    <div class="exp-dialog__body" id="expModalBody"></div>
+
+    <div class="exp-dialog__foot">
+      <button type="button" class="btn btn--gold" id="expCalcBtn">Calculate Exact Quote</button>
+      <button type="button" class="btn btn--ghost" id="expBookBtn">Book Free Site Visit</button>
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="exp-dialog__wa" id="expWaBtn">WhatsApp Enquiry</a>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════════ LIGHTBOX ══════════════ -->
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
@@ -3032,6 +3303,94 @@ input[type=range]::-moz-range-thumb{
       return { body: "#FACC15", trim: "#1E3A8A", swatch: "#EAB308" };
     }
 
+    function resolveProductPricing(brand, name, cat, sub) {
+      const n = name;
+      // 1. Exact Asian Paints & Shared Matrix Products
+      if (/^(Acrylic Wall Putty|TruCare Super Putty|Polymer Putty|ReadyMix Primer Putty|One Pro Smooth Putty)$/i.test(n)) {
+        return { label: "Fresh ₹10/sq ft · Re-paint ₹7/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Putty" };
+      }
+      if (/^Tractor (Emulsion|Sparc|Sparc Advanced)$/i.test(n)) {
+        return { label: "Fresh ₹20/sq ft · Re-paint ₹12/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Tractor Emulsion" };
+      }
+      if (/^Apcolite.*Shyne/i.test(n) || /^Royale (Shine|Luxury Shyne)$/i.test(n)) {
+        return { label: "Fresh ₹35/sq ft · Re-paint ₹22/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Shine" };
+      }
+      if (/^Apcolite (All Protek|Advanced Premium Emulsion)$/i.test(n)) {
+        return { label: "Fresh ₹25/sq ft · Re-paint ₹15/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Premium Emulsion" };
+      }
+      if (/^Royale Glitz Ultra Matt$/i.test(n)) {
+        return { label: "Fresh ₹40/sq ft · Re-paint ₹24/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Matt" };
+      }
+      if (/^Royale (Glitz|Atmos|Aspira)$/i.test(n)) {
+        return { label: "Fresh ₹45/sq ft · Re-paint ₹32/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Atmos" };
+      }
+      if (/^Royale Health Shield$/i.test(n)) {
+        return { label: "Fresh ₹35/sq ft · Re-paint ₹25/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Health Shield" };
+      }
+      if (/^Royale (Luxury|Advanced Luxury Emulsion)$/i.test(n)) {
+        return { label: "Fresh ₹35/sq ft · Re-paint ₹20/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
+      }
+      if (/^Ace (Emulsion|Sparc|Sparc Colours|Sparc Advanced|Sparc Exterior Emulsion|Power\+|Advanced)$/i.test(n)) {
+        return { label: "Fresh ₹20/sq ft · Re-paint ₹15/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Ace Emulsion" };
+      }
+      if (/^Apex (Emulsion|Weatherproof|Dust Proof Emulsion|Shyne Dust Proof|Advanced Dust Proof)$/i.test(n)) {
+        return { label: "Fresh ₹28/sq ft · Re-paint ₹18/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Emulsion" };
+      }
+      if (/^Ultima Stretch$/i.test(n)) {
+        return { label: "Fresh ₹32/sq ft · Re-paint ₹20/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Ultima" };
+      }
+      if (/^(Apex Ultima Protek Top Coat|Ultima Allura (Graniza|Torino|Venezio))$/i.test(n)) {
+        return { label: "Fresh ₹35/sq ft · Re-paint ₹25/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Ultima Protek" };
+      }
+      if (/^Woodtech Melamine$/i.test(n)) {
+        return { label: "₹160/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: "Melamine Polish" };
+      }
+      if (/^(WoodTech Aquadur PU Exterior|WoodTech Emporio PU Clear|WoodTech Emporio Gold PU Clear|WoodTech Emporio Regal PU Clear|Woodtech Aquadur PU Interior|Woodtech PU Interior|Woodtech PU Exterior|Duco PU Sealer Interior|Duco PU Exterior)$/i.test(n)) {
+        return { label: "₹250/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: /Duco/i.test(n) ? "Duco" : "PU Polish" };
+      }
+
+      // 2. Specialty & Category-Driven Matrix Rules
+      if (/Viroprotek|Deep Cleaning/i.test(cat + " " + n)) {
+        return { label: "Service / Pack Quote", svc: "Interior Fresh Painting", bookSvc: "Deep Cleaning", optMatch: "" };
+      }
+      if (/Momento Dzine|Velvet Touch Trends (Glitter|NY Metallic)|^Beauty Gold$/i.test(n) || /Texture/i.test(sub || cat)) {
+        return { label: "From ₹85/sq ft", svc: "Wall Texture", bookSvc: "Wall Texture", optMatch: "" };
+      }
+      if (/^(Smartcare Damp|Smartcare Hydroloc|SmartCare Tile Grout|Smartcare Tile Grout|Smartcare Crack Seal|Newcoat|Raincoat|Excel Rain Guard|WeatherShield Waterproof|TileShield|Apex Tile Guard|Excel Tile Guard|Roof Coating)/i.test(n) || /Waterproofing/i.test(cat)) {
+        return { label: "From ₹35–₹65/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Waterproofing", optMatch: "Apex Ultima Protek" };
+      }
+      if (/^(WoodTech Polyester|Woodtech Genie|Woodtech Touchwood|Woodtech Polyster|Woodtech Wood Stains|Wonderwood|Woodguard PU|Wood Stain|Interior Sanding Sealer NC|PU Super Gloss Enamel|Exterior Two Pack Clear PU)/i.test(n) || /Wood Polish/i.test(sub || "")) {
+        return { label: "₹160–₹250/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: "PU Polish" };
+      }
+      if (/Primer|Smoothover|Filler/i.test(sub + " " + cat + " " + n)) {
+        const isExtP = /Exterior/i.test(sub + " " + n);
+        return { label: "₹8–₹12/sq ft", svc: isExtP ? "Exterior Fresh Painting" : "Interior Fresh Painting", bookSvc: isExtP ? "Exterior Fresh Painting" : "Interior Fresh Painting", optMatch: "Putty" };
+      }
+      if (/Enamel|Bodelac|Super Satin|Gloss Stay Bright|5 in 1 Super Gloss|Aluminium Paint|Stone Tile Top Coat/i.test(cat + " " + n)) {
+        return { label: "₹22–₹30/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: "Melamine Polish" };
+      }
+
+      // 3. Remaining Brand Exterior Tier Rules
+      if (/Exterior/i.test(cat)) {
+        if (/^(Pixa elegant Exteriors|Shogun|Samurai|ICI Dulux Promise|Premium Exterior Emulsion|Suraksha Superior Protection|Suraksha Plus|Suraksha Advanced|Shaktiman|Xtra Exterior|Calista Neo Star Shine)$/i.test(n)) {
+          return { label: "Fresh ₹20–₹24/sq ft · Re-paint ₹15/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Ace Emulsion" };
+        }
+        return { label: "Fresh ₹28–₹35/sq ft · Re-paint ₹18–₹25/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Ultima" };
+      }
+
+      // 4. Remaining Brand Interior Tier Rules (Economy / Mid-Tier / Luxury)
+      if (/^(Neobharat|Beauty Acrylic Distemper|Little Master|Breeze|Breeze Star|Acrylic Distemper Silver|Premium Acrylic Distemper|ICI Acrylic|ICI Magik)$/i.test(n)) {
+        return { label: "Fresh ₹18–₹20/sq ft · Re-paint ₹12/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Tractor Emulsion" };
+      }
+      if (/^(Promise Interior|Super Cover|Super Clean 3 in 1|Dulux Super Smooth|Rainbow Colours|ICI Dulux 3 in 1|Matex Ez Wash|Vinilex|Beauty Smooth Finish|Beauty Silver|Beauty Ceiling Emulsion|Pearls Emulsion|Beauty Sheen|Beauty Gold Washable|Lotus Touch|Calista Ever Wash|Calista Ever Wash Shine|Calista Ever Clear|Calista Ever Clear Matt|No 1 Silk Emulsion|Super Acrylic Emulsion|Pixa Joy Classic Interiors|Pixa Elegant Interiors|Floracem|Bright Ceiling Coat Platinum)$/i.test(n)) {
+        return { label: "Fresh ₹25/sq ft · Re-paint ₹15/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Premium Emulsion" };
+      }
+      if (/^Apex Floor Guard$/i.test(n)) {
+        return { label: "Fresh ₹32/sq ft · Re-paint ₹20/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
+      }
+      return { label: "Fresh ₹35–₹45/sq ft · Re-paint ₹20–₹32/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
+    }
+
     function catItems(cat, rows, brandKey) {
       return rows.map(row => {
         const isTuple = Array.isArray(row);
@@ -3040,10 +3399,15 @@ input[type=range]::-moz-range-thumb{
         const def = CAT_META[cat] || { swatch: "#E5E0D8", tag: "Luxury wall coat" };
         const st = SUB_STYLE[sub] || def;
         const acc = resolveProductAccent(brandKey, name, cat, st.swatch);
+        const priceInfo = resolveProductPricing(brandKey, name, cat, sub);
         return {
           cat,
           sub,
           sheen: getShortTagline(name, cat, sub),
+          priceLabel: priceInfo.label,
+          quoteSvc: priceInfo.svc,
+          quoteBookSvc: priceInfo.bookSvc,
+          quoteOptMatch: priceInfo.optMatch,
           swatch: acc.swatch,
           accent: acc,
           name
@@ -3822,9 +4186,10 @@ input[type=range]::-moz-range-thumb{
           </div>
           <h4 class="suite-card__name">${item.name}</h4>
           <p class="suite-card__tagline">${item.sheen}</p>
+          <div class="suite-card__price">${item.priceLabel}</div>
           <div class="suite-card__foot">
             <span class="suite-card__brand">${data.name}</span>
-            <a href="#book" class="suite-card__link" data-quote-brand="${brandKey}" data-quote-cat="${item.cat}" data-quote-name="${item.name}">Get Quote →</a>
+            <a href="#book" class="suite-card__link" data-quote-brand="${brandKey}" data-quote-cat="${item.cat}" data-quote-name="${item.name}" data-quote-rate="${item.priceLabel}" data-quote-svc="${item.quoteSvc}" data-quote-book="${item.quoteBookSvc}" data-quote-opt="${item.quoteOptMatch}">Get Quote →</a>
           </div>
         </article>
       `).join("");
@@ -3877,42 +4242,52 @@ input[type=range]::-moz-range-thumb{
       renderStudio(activeBrand, false);
     });
 
-    // "Get Quote" Card Action -> Pre-select Matching Service in Estimator & Booking Form
+    // "Get Quote" Card Action -> Pass Product & Rate to Quotation Calculator & Booking Form
     gridEl.addEventListener("click", (e) => {
       const link = e.target.closest(".suite-card__link");
       if (!link) return;
       const qCat = link.dataset.quoteCat || "";
       const qName = link.dataset.quoteName || "";
-
-      const svcSel = document.querySelector('#leadForm select[name="service"]');
-      if (svcSel) {
-        let targetSvc = "Interior Fresh Painting";
-        if (/Waterproof/i.test(qCat) || /Raincoat|Newcoat|Damp|Hydroloc|Crack Seal/i.test(qName)) {
-          targetSvc = "Waterproofing";
-        } else if (/Wood Polish|Enamel|Woodtech|Duco|Melamine|Wonderwood|Bodelac|Stain|Lacquer/i.test(qCat + " " + qName)) {
-          targetSvc = "Wood Polish";
-        } else if (/Texture/i.test(qCat) || /Allura|Momento|Ideaz|Trends/i.test(qName)) {
-          targetSvc = "Wall Texture";
-        } else if (/Deep Cleaning|Viroprotek/i.test(qCat + " " + qName)) {
-          targetSvc = "Deep Cleaning";
-        } else if (/Exterior/i.test(qCat)) {
-          targetSvc = "Exterior Fresh Painting";
-        }
-        svcSel.value = targetSvc;
-      }
+      const qRate = link.dataset.quoteRate || "";
+      const qSvc = link.dataset.quoteSvc || "";
+      const qBook = link.dataset.quoteBook || "";
+      const qOpt = link.dataset.quoteOpt || "";
 
       const quoteSel = document.getElementById("serviceTypeSel");
       if (quoteSel) {
-        if (/Wood Polish|Woodtech|Duco|Melamine|Wonderwood|Lacquer|Stain/i.test(qCat + " " + qName)) {
-          quoteSel.value = "Wood Polish";
-        } else if (/Texture/i.test(qCat) || /Allura|Momento|Ideaz|Trends/i.test(qName)) {
-          quoteSel.value = "Wall Texture";
-        } else if (/Exterior/i.test(qCat)) {
-          quoteSel.value = "Exterior Fresh Painting";
-        } else {
-          quoteSel.value = "Interior Fresh Painting";
+        let targetCalc = qSvc || "Interior Fresh Painting";
+        if (!qSvc) {
+          if (/Wood Polish|Woodtech|Duco|Melamine|Wonderwood|Lacquer|Stain/i.test(qCat + " " + qName)) targetCalc = "Wood Polish";
+          else if (/Texture/i.test(qCat) || /Allura|Momento|Ideaz|Trends/i.test(qName)) targetCalc = "Wall Texture";
+          else if (/Exterior/i.test(qCat)) targetCalc = "Exterior Fresh Painting";
         }
-        quoteSel.dispatchEvent(new Event("change"));
+        if (Array.from(quoteSel.options).some(o => o.value === targetCalc)) {
+          quoteSel.value = targetCalc;
+          quoteSel.dispatchEvent(new Event("change"));
+          if (qOpt) {
+            const prodSel = document.getElementById("productRateSel");
+            if (prodSel && prodSel.options.length) {
+              const idx = Array.from(prodSel.options).findIndex(o => o.textContent.toLowerCase().includes(qOpt.toLowerCase()));
+              if (idx >= 0) {
+                prodSel.selectedIndex = idx;
+                prodSel.dispatchEvent(new Event("change"));
+              }
+            }
+          }
+        }
+      }
+
+      const svcSel = document.querySelector('#leadForm select[name="service"]');
+      if (svcSel) {
+        let targetSvc = qBook || "Interior Fresh Painting";
+        if (Array.from(svcSel.options).some(o => o.value === targetSvc)) {
+          svcSel.value = targetSvc;
+        }
+      }
+
+      const leadNote = document.querySelector("#leadForm .lead__note");
+      if (leadNote && qName) {
+        leadNote.textContent = qRate ? `Selected: ${qName} (${qRate}) · Instant WhatsApp quote` : `Selected: ${qName} · Instant WhatsApp quote`;
       }
     });
 
@@ -4282,17 +4657,19 @@ input[type=range]::-moz-range-thumb{
 
   /* ─────────────── 10. FORMS ─────────────── */
   const leadForm = $('#leadForm');
-  leadForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = leadForm.querySelector('[name=name]');
-    const phone = leadForm.querySelector('[name=phone]');
-    if (!name.value.trim() || phone.value.trim().length < 7) {
-      (!name.value.trim() ? name : phone).focus();
-      (!name.value.trim() ? name : phone).style.borderColor = '#c0392b';
-      return;
-    }
-    $('#leadOk').classList.add('is-on');
-  });
+  if (leadForm) {
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = leadForm.querySelector('[name=name]');
+      const phone = leadForm.querySelector('[name=phone]');
+      if (!name.value.trim() || phone.value.trim().length < 7) {
+        (!name.value.trim() ? name : phone).focus();
+        (!name.value.trim() ? name : phone).style.borderColor = '#c0392b';
+        return;
+      }
+      $('#leadOk').classList.add('is-on');
+    });
+  }
 
   /* service cards → open matching drawer or quote section */
   $$('[data-svc]').forEach(card => {
@@ -4311,6 +4688,639 @@ input[type=range]::-moz-range-thumb{
       }
     });
   });
+
+  /* ─────────────── 11. WHAT ARE YOU LOOKING FOR? EXPLORER ─────────────── */
+  (() => {
+    const EXPLORE_SERVICES = {
+      interior: {
+        title: "Interior Painting",
+        eyebrow: "EXPLORE SERVICE · INTERIOR WALLS",
+        summary: "Mechanised dust-free sanding, 2-coat putty levelling, and low-VOC luxury emulsions for bedrooms, living areas, and rentals.",
+        calcSvc: "Interior Fresh Painting",
+        bookSvc: "Interior Fresh Painting",
+        subtypes: [
+          {
+            name: "Fresh Interior Painting",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Interior Fresh Painting",
+            note: "Complete new-wall system: 2 coats acrylic wall putty, 1 coat interior primer, and 2 coats of your selected luxury emulsion."
+          },
+          {
+            name: "Interior Re-Painting",
+            calcSvc: "Interior Re-painting",
+            bookSvc: "Interior Re-painting",
+            note: "Fast turnaround refresh over sound existing plaster: spot touch-up putty, sanding, primer sealing, and 2 fresh finish coats."
+          },
+          {
+            name: "Rental Painting",
+            calcSvc: "Interior Re-painting",
+            bookSvc: "Interior Re-painting",
+            note: "Value-engineered quick repainting for tenant handover using fast-drying washable emulsions and stain cleanup."
+          }
+        ],
+        matrixLabel: "Finish & Rate Matrix",
+        matrix: [
+          { name: "Tractor Emulsion", meta: "Smooth matte interior coat", rates: [{ label: "Fresh ₹20/sq ft", hi: true }, { label: "Re-paint ₹12/sq ft" }] },
+          { name: "Premium Emulsion", meta: "Washable satin-soft emulsion", rates: [{ label: "Fresh ₹25/sq ft", hi: true }, { label: "Re-paint ₹15/sq ft" }] },
+          { name: "Royale Luxury", meta: "High-sheen Teflon stain guard", rates: [{ label: "Fresh ₹35/sq ft", hi: true }, { label: "Re-paint ₹20/sq ft" }] },
+          { name: "Royale Matt", meta: "Rich dead-flat architectural finish", rates: [{ label: "Fresh ₹40/sq ft", hi: true }, { label: "Re-paint ₹24/sq ft" }] },
+          { name: "Royale Shine", meta: "Silk luster wall radiance", rates: [{ label: "Fresh ₹35/sq ft", hi: true }, { label: "Re-paint ₹22/sq ft" }] },
+          { name: "Royale Health Shield", meta: "Silver-ion antibacterial technology", rates: [{ label: "Fresh ₹35/sq ft", hi: true }, { label: "Re-paint ₹25/sq ft" }] },
+          { name: "Royale Atmos / Aspira", meta: "Air-purifying & ultra-luxury elastomeric", rates: [{ label: "Fresh ₹45/sq ft", hi: true }, { label: "Re-paint ₹32/sq ft" }] },
+          { name: "Wall Putty", meta: "Laser-smooth gypsum/acrylic base", rates: [{ label: "Fresh ₹10/sq ft", hi: true }, { label: "Re-paint ₹7/sq ft" }] }
+        ],
+        inclusions: [
+          "Dust-free mechanised sanding",
+          "Complete furniture & floor masking",
+          "2 coats putty + 1 coat primer + 2 coats topcoat",
+          "Dedicated post-paint site cleanup"
+        ]
+      },
+      exterior: {
+        title: "Exterior Painting",
+        eyebrow: "EXPLORE SERVICE · FACADES & EXTERIORS",
+        summary: "UV-resistant, elastomeric, and anti-algal facade coatings built to withstand intense sun and monsoon driving rain.",
+        calcSvc: "Exterior Fresh Painting",
+        bookSvc: "Exterior Fresh Painting",
+        subtypes: [
+          {
+            name: "Fresh Exterior Painting",
+            calcSvc: "Exterior Fresh Painting",
+            bookSvc: "Exterior Fresh Painting",
+            note: "Complete new facade treatment with alkali-resistant exterior primer and dual high-build weatherproof topcoats."
+          },
+          {
+            name: "Exterior Re-Painting",
+            calcSvc: "Exterior Re-painting",
+            bookSvc: "Exterior Re-painting",
+            note: "High-pressure jet wash cleaning, hairline crack sealing, and long-life exterior facade renewal."
+          },
+          {
+            name: "Weatherproof Facade Coating",
+            calcSvc: "Exterior Fresh Painting",
+            bookSvc: "Exterior Fresh Painting",
+            note: "Fiber-reinforced elastomeric Apex Ultima Protek armor with dust-pick resistance and water-beading protection."
+          }
+        ],
+        matrixLabel: "Finish & Rate Matrix",
+        matrix: [
+          { name: "Ace Emulsion", meta: "Reliable exterior acrylic matte", rates: [{ label: "Fresh ₹20/sq ft", hi: true }, { label: "Re-paint ₹15/sq ft" }] },
+          { name: "Apex Emulsion", meta: "Weatherproof mid-tier exterior shield", rates: [{ label: "Fresh ₹28/sq ft", hi: true }, { label: "Re-paint ₹18/sq ft" }] },
+          { name: "Apex Ultima", meta: "ColorStay UV & anti-algal armor", rates: [{ label: "Fresh ₹32/sq ft", hi: true }, { label: "Re-paint ₹20/sq ft" }] },
+          { name: "Apex Ultima Protek", meta: "Fiber-reinforced 10-yr waterproofing coat", rates: [{ label: "Fresh ₹35/sq ft", hi: true }, { label: "Re-paint ₹25/sq ft" }] }
+        ],
+        inclusions: [
+          "High-pressure jet wash surface prep",
+          "Crack V-groove filling & elastomeric putty",
+          "Anti-algal & alkali-resistant primer",
+          "UV & monsoon shield topcoats"
+        ]
+      },
+      texture: {
+        title: "Texture Painting",
+        eyebrow: "EXPLORE SERVICE · ARTISAN TEXTURES",
+        summary: "Hand-trowelled lime plasters, metallic weaves, stone travertine, and architectural feature wall finishes.",
+        calcSvc: "Wall Texture",
+        bookSvc: "Wall Texture",
+        subtypes: [
+          {
+            name: "Royal Play Metallic",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Shimmering metallic brushing, comb, and dune patterns over a color-matched base emulsion (from ₹85/sq ft)."
+          },
+          {
+            name: "Stucco & Venetian Lime Plaster",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Multi-coat hand-burnished marble-dust plaster sealed with protective beeswax glaze (up to ₹180/sq ft)."
+          },
+          {
+            name: "Sandstone & Travertine",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Carved mineral stone blocks and weathered architectural concrete aesthetics for living rooms and foyers."
+          },
+          {
+            name: "Rustic & Spatula Textures",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Bold tactile ridges and spatula movements crafted by master texture applicators."
+          },
+          {
+            name: "Ombre & Colour Wash",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Soft tonal gradients and dual-glaze washes tailored to bespoke room lighting."
+          }
+        ],
+        matrixLabel: "Pricing Matrix (Starting ₹85/sq ft · Tiers up to ₹180/sq ft)",
+        matrix: [
+          { name: "Standard Designer Textures", meta: "Royal Play Combing, Spatula, Ragging & Ombre", rates: [{ label: "Starting ₹85 / sq ft", hi: true }] },
+          { name: "Metallic & Rustic Relief Series", meta: "Royal Play Metallic, Concrete & Sandstone finishes", rates: [{ label: "₹110 – ₹145 / sq ft", hi: true }] },
+          { name: "Venetian Stucco & Travertine", meta: "Multi-coat lime plaster with hand-burnished wax topcoat", rates: [{ label: "Up to ₹180 / sq ft", hi: true }] }
+        ],
+        inclusions: [
+          "Matched base emulsion coat",
+          "Artisan hand-trowel execution",
+          "Protective sealer / wax glaze topcoat",
+          "On-site sample swatch approval"
+        ]
+      },
+      waterproof: {
+        title: "Waterproof Painting",
+        eyebrow: "EXPLORE SERVICE · MOISTURE & LEAK SHIELD",
+        summary: "Diagnostic moisture-meter inspection and multi-layer PU, elastomeric, and crystalline waterproofing across wet zones.",
+        calcSvc: "Exterior Fresh Painting",
+        bookSvc: "Waterproofing",
+        subtypes: [
+          {
+            name: "Terrace & Roof Waterproofing",
+            calcSvc: "Exterior Fresh Painting",
+            bookSvc: "Waterproofing",
+            note: "Heat-reflective elastomeric roof membranes that seal hairline slab cracks and drop indoor roof heat."
+          },
+          {
+            name: "Exterior Wall Damp-Proofing",
+            calcSvc: "Exterior Fresh Painting",
+            bookSvc: "Waterproofing",
+            note: "Fiber-reinforced vertical crack-bridging barriers preventing monsoon seepage through masonry walls."
+          },
+          {
+            name: "Bathroom & Wet Area Sealing",
+            calcSvc: "Exterior Fresh Painting",
+            bookSvc: "Waterproofing",
+            note: "Epoxy tile grouting and flexible acrylic-cementitious sunken slab waterproofing without breaking tiles where viable."
+          },
+          {
+            name: "Interior Dampness & Efflorescence Treatment",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Waterproofing",
+            note: "Negative-side hydrostatic blocking coats that stop bubbling paint, salt deposits, and skirting dampness."
+          },
+          {
+            name: "Crack Bridging & Grouting",
+            calcSvc: "Exterior Fresh Painting",
+            bookSvc: "Waterproofing",
+            note: "V-groove cutting, polymer-modified mortar filling, and PU/epoxy injection grouting."
+          }
+        ],
+        matrixLabel: "Certified Brands & Waterproofing Systems",
+        matrix: [
+          { name: "Dr. Fixit", meta: "Newcoat Cool · Raincoat WPC · Raincoat Select", rates: [{ label: "Terrace & Exterior", hi: true }] },
+          { name: "Asian Paints SmartCare", meta: "Damp Proof · Damp Sheath · Hydroloc Xtreme", rates: [{ label: "Up to 10-Yr Warranty", hi: true }] },
+          { name: "Nerolac", meta: "Excel Rain Guard Horizontal & Vertical Systems", rates: [{ label: "Crack Bridging", hi: true }] },
+          { name: "Dulux", meta: "Weathershield Waterproof High-Build Membrane", rates: [{ label: "Monsoon Shield", hi: true }] }
+        ],
+        inclusions: [
+          "Digital moisture meter inspection",
+          "Crack V-groove cutting & sealing",
+          "Elastomeric / PU membrane coats",
+          "Up to 10-year waterproofing warranty"
+        ]
+      },
+      ceiling: {
+        title: "False Ceiling Designs",
+        eyebrow: "EXPLORE SERVICE · POP & GYPSUM CEILINGS",
+        summary: "Architectural POP mouldings, recessed LED cove channels, and laser-aligned gypsum grids engineered to transform room proportions.",
+        calcSvc: "False Ceiling",
+        bookSvc: "False Ceiling",
+        subtypes: [
+          {
+            name: "POP (Plaster of Paris) Designer Ceilings",
+            calcSvc: "False Ceiling",
+            bookSvc: "False Ceiling",
+            note: "Hand-sculpted curves, neoclassical cornices, medallions, and seamless joints over galvanised chicken-mesh armature."
+          },
+          {
+            name: "Gypsum Board False Ceilings",
+            calcSvc: "False Ceiling",
+            bookSvc: "False Ceiling",
+            note: "Saint-Gobain Gyproc 12.5mm moisture & fire-resistant boards over GI framing channels for rapid clean installation."
+          },
+          {
+            name: "Cove & Peripheral LED Ceilings",
+            calcSvc: "False Ceiling",
+            bookSvc: "False Ceiling",
+            note: "Floating perimeter bands engineered for warm indirect strip lighting, magnetic tracks, and concealed curtain pelmets."
+          },
+          {
+            name: "Coffered & Multi-Layered Living Room Ceilings",
+            calcSvc: "False Ceiling",
+            bookSvc: "False Ceiling",
+            note: "Two-tier recessed geometry adding acoustic warmth and depth to double-height living and dining spaces."
+          },
+          {
+            name: "Wooden & PVC Accent Panels",
+            calcSvc: "False Ceiling",
+            bookSvc: "False Ceiling",
+            note: "Warm fluted rafters, veneer inlays, and moisture-proof PVC slats paired cleanly with plaster voids."
+          }
+        ],
+        matrixLabel: "Pricing Matrix (Starting ₹80/sq ft)",
+        matrix: [
+          { name: "Standard False Ceiling Package", meta: "GI framing channel, gypsum/POP board/moulding, jointing compound & seamless finish", rates: [{ label: "Starting ₹80 / sq ft", hi: true }] },
+          { name: "Multi-Tier Cove & Designer POP", meta: "Custom recessed LED coves, curves, and sculpted cornices", rates: [{ label: "Custom per elevation" }] }
+        ],
+        inclusions: [
+          "3D layout & elevation consultation",
+          "Concealed wiring & cove light provisioning",
+          "Laser-level spirit alignment",
+          "Seamless jointing & paint-ready sanding"
+        ]
+      },
+      wallpaper: {
+        title: "House Wallpaper",
+        eyebrow: "EXPLORE SERVICE · IMPORTED WALLCOVERINGS",
+        summary: "Curated non-woven, textured vinyl, and custom panoramic wall murals installed with zero visible seams.",
+        calcSvc: "Home Wallpaper",
+        bookSvc: "Home Wallpaper",
+        subtypes: [
+          {
+            name: "3D Geometric & Architectural Wallpapers",
+            calcSvc: "Home Wallpaper",
+            bookSvc: "Home Wallpaper",
+            note: "Depth-creating fluted, linear, and modern relief patterns tailored to TV backdrops and headboards."
+          },
+          {
+            name: "Textured Vinyl & Fabric-Finish Wallpapers",
+            calcSvc: "Home Wallpaper",
+            bookSvc: "Home Wallpaper",
+            note: "Heavy-duty linen, silk-weave, and grasscloth tactile finishes with sponge-washable durability."
+          },
+          {
+            name: "Damask & Royal Classic Prints",
+            calcSvc: "Home Wallpaper",
+            bookSvc: "Home Wallpaper",
+            note: "Timeless champagne, ivory, and botanical medallions with soft metallic foil accents."
+          },
+          {
+            name: "Customized Wall Murals",
+            calcSvc: "Home Wallpaper",
+            bookSvc: "Home Wallpaper",
+            note: "Scaled edge-to-edge bespoke tropical, abstract, or skyline panoramas printed to exact wall dimensions."
+          },
+          {
+            name: "Non-Woven Washable Wallpapers",
+            calcSvc: "Home Wallpaper",
+            bookSvc: "Home Wallpaper",
+            note: "Breathable, strippable European rolls engineered to resist peeling in humid rooms."
+          }
+        ],
+        matrixLabel: "Wallpaper Pricing Matrix",
+        matrix: [
+          { name: "Curated Wallpaper Roll + Installation", meta: "Standard roll covers ~50–57 sq ft with seam-free adhesive pasting", rates: [{ label: "₹2,900 / roll", hi: true }] }
+        ],
+        inclusions: [
+          "Wall dampness & moisture check",
+          "Primer sizing base coat",
+          "Zero-bubble pattern-matched pasting",
+          "Precision switch-plate & corner trimming"
+        ]
+      },
+      walldesign: {
+        title: "Wall Design Painting",
+        eyebrow: "EXPLORE SERVICE · BESPOKE FEATURE WALLS",
+        summary: "Precision taped geometrics, organic arches, hand-painted murals, and metallic accent walls designed for signature interiors.",
+        calcSvc: "Wall Texture",
+        bookSvc: "Wall Texture",
+        subtypes: [
+          {
+            name: "Geometric Accent Walls",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Crisp multi-tone polygons, chevron bands, and asymmetrical color compositions."
+          },
+          {
+            name: "3D Illusion & Stripe Patterns",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Architectural perspective trompe-l'oeil stripes, tumbling blocks, and dimensional shading."
+          },
+          {
+            name: "Arch & Color-Blocking Designs",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Warm Mediterranean arches, headboard haloes, and modern muted color-block framing."
+          },
+          {
+            name: "Botanical & Custom Hand-Painted Murals",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Fine-artist painted foliage, skylines, and abstract brushwork tailored to room palette."
+          },
+          {
+            name: "Metallic Accent Feature Walls",
+            calcSvc: "Wall Texture",
+            bookSvc: "Wall Texture",
+            note: "Antique gold, bronze, and brushed pewter accents catching ambient evening sconces."
+          }
+        ],
+        matrixLabel: "Wall Design Packages",
+        matrix: [
+          { name: "Custom Wall Design Packages", meta: "Calculated per sq ft based on pattern complexity, shades & metallic finish", rates: [{ label: "Custom Quote", hi: true }, { label: "Starts ₹85 / sq ft" }] }
+        ],
+        inclusions: [
+          "Digital wall mockup preview before execution",
+          "Laser-level measurement & low-tack masking",
+          "Multi-shade precision hand & roller execution",
+          "Scuff-resistant matte or satin clear coat"
+        ]
+      },
+      stencil: {
+        title: "Stencil Painting",
+        eyebrow: "EXPLORE SERVICE · ARCHITECTURAL STENCILS",
+        summary: "Sharp, zero-bleed motifs and subtle metallic repeats layered effortlessly over fresh interior walls.",
+        calcSvc: "Wall Stencil",
+        bookSvc: "Wall Stencil",
+        subtypes: [
+          {
+            name: "Mandala & Traditional Motifs",
+            calcSvc: "Wall Stencil",
+            bookSvc: "Wall Stencil",
+            note: "Centered lotus, jaali, and symmetrical sacred geometry motifs ideal for pooja rooms & foyers."
+          },
+          {
+            name: "Floral & Botanical Stencils",
+            calcSvc: "Wall Stencil",
+            bookSvc: "Wall Stencil",
+            note: "Delicate climbing vines, monstera leaves, and soft cherry-blossom silhouettes."
+          },
+          {
+            name: "Modern Geometric & Moroccan Patterns",
+            calcSvc: "Wall Stencil",
+            bookSvc: "Wall Stencil",
+            note: "All-over Moroccan trellis, herringbone, and Art Deco repeat grids aligned by laser."
+          },
+          {
+            name: "Kids & Nursery Theme Stencils",
+            calcSvc: "Wall Stencil",
+            bookSvc: "Wall Stencil",
+            note: "Playful clouds, constellations, woodland silhouettes, and pastel alphabet borders."
+          },
+          {
+            name: "Metallic Gold/Silver Highlight Stencils",
+            calcSvc: "Wall Stencil",
+            bookSvc: "Wall Stencil",
+            note: "Rich champagne gold or silver pearl stippling that catches warm interior light."
+          }
+        ],
+        matrixLabel: "Stencil Pricing Matrix",
+        matrix: [
+          { name: "Designer Wall Stencil Application", meta: "Includes smooth base coat preparation + precision stencil pattern work", rates: [{ label: "₹120 / sq ft", hi: true }] }
+        ],
+        inclusions: [
+          "Curated stencil catalog pattern selection",
+          "Zero-bleed dry-sponge / roller stippling",
+          "Laser-checked repeat alignment",
+          "Crisp corner & ceiling-line detailing"
+        ]
+      },
+      kids: {
+        title: "Kids Room Decor",
+        eyebrow: "EXPLORE SERVICE · SAFE NURSERY & KIDS SPACES",
+        summary: "Imaginative themed bedrooms painted exclusively with zero-odour, antibacterial, child-safe washable emulsions.",
+        calcSvc: "Kids Room Wall Decor",
+        bookSvc: "Kids Room Wall Decor",
+        subtypes: [
+          {
+            name: "Theme Wall Murals",
+            calcSvc: "Kids Room Wall Decor",
+            bookSvc: "Kids Room Wall Decor",
+            note: "Bespoke Space, Jungle Safari, Princess Castle, Superheroes, or Illustrated World Map artwork."
+          },
+          {
+            name: "Glow-in-the-Dark Ceiling & Starscapes",
+            calcSvc: "Kids Room Wall Decor",
+            bookSvc: "Kids Room Wall Decor",
+            note: "Photoluminescent constellations, galaxies, and shooting stars invisible by day and glowing gently at night."
+          },
+          {
+            name: "Chalkboard & Magnetic Play Walls",
+            calcSvc: "Kids Room Wall Decor",
+            bookSvc: "Kids Room Wall Decor",
+            note: "Interactive study and doodle zones built directly onto durable wipeable wall sections."
+          },
+          {
+            name: "Low-VOC / Zero-Odour Safe Kidz Paints",
+            calcSvc: "Kids Room Wall Decor",
+            bookSvc: "Kids Room Wall Decor",
+            note: "Certified safe brands: Asian Paints Royale Health Shield, Nippon Kidz, Nerolac Impressions Disney."
+          }
+        ],
+        matrixLabel: "Kids Room Pricing Matrix",
+        matrix: [
+          { name: "Complete Theme Wall Decor & Safe Coating", meta: "Anti-bacterial low-VOC paint + custom theme artwork & wash-resistant finish", rates: [{ label: "₹250 / sq ft", hi: true }] }
+        ],
+        inclusions: [
+          "Child-safe antibacterial low-VOC paints",
+          "Zero-odour same-day room occupancy",
+          "Custom theme artwork & ceiling effects",
+          "Crayon & stain wash-resistant topcoat"
+        ]
+      },
+      cleaning: {
+        title: "Deep Cleaning",
+        eyebrow: "EXPLORE SERVICE · SANITIZATION & RESTORATION",
+        summary: "Mechanised HEPA vacuuming, Viroprotek surface disinfection, and hospital-grade deep sanitization for homes & newly painted sites.",
+        calcSvc: "Interior Fresh Painting",
+        bookSvc: "Deep Cleaning",
+        subtypes: [
+          {
+            name: "Post-Painting & Post-Renovation Deep Cleaning",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Deep Cleaning",
+            note: "Thorough removal of fine plaster dust, paint splatters, silicone residue, and window track grime before move-in."
+          },
+          {
+            name: "Full Home Deep Cleaning (1BHK / 2BHK / 3BHK / Villa)",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Deep Cleaning",
+            note: "Room-by-room top-to-bottom sanitization across bedrooms, balconies, wardrobes, lights, and doors."
+          },
+          {
+            name: "Kitchen & Bathroom Sanitization",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Deep Cleaning",
+            note: "Oil/grease degreasing, chimney & cabinet wipe-down, tile descaling, and steam-sterilized bath fittings."
+          },
+          {
+            name: "Sofa, Carpet & Mattress Shampooing",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Deep Cleaning",
+            note: "Deep injection-extraction fabric shampooing to remove dust mites, stains, and trapped odours."
+          },
+          {
+            name: "Floor Scrubbing & Buffing",
+            calcSvc: "Interior Fresh Painting",
+            bookSvc: "Deep Cleaning",
+            note: "Single-disc rotary scrubbing & gentle polishing for Italian marble, granite, vitrified tiles, and wood decks."
+          }
+        ],
+        matrixLabel: "Deep Cleaning Packages & Rates",
+        matrix: [
+          { name: "Full Home Packages (1BHK / 2BHK / 3BHK / 4BHK & Villa)", meta: "Tailored crew size based on BHK configuration & furnishing load", rates: [{ label: "Package Based", hi: true }] },
+          { name: "Post-Renovation & Post-Painting Cleanup", meta: "Quoted per sq ft for complete splatter, cement & dust extraction", rates: [{ label: "Per Sq Ft Rate", hi: true }] }
+        ],
+        inclusions: [
+          "Industrial HEPA vacuum dust extraction",
+          "Eco-friendly hospital-grade disinfectants",
+          "Paint-splatter, sticker & dust removal",
+          "Glass, mirror & chrome fixture polishing"
+        ]
+      }
+    };
+
+    const modal = document.getElementById("exploreModal");
+    const scrim = document.getElementById("expScrim");
+    const iconEl = document.getElementById("expModalIcon");
+    const eyebrowEl = document.getElementById("expModalEyebrow");
+    const titleEl = document.getElementById("expModalTitle");
+    const summaryEl = document.getElementById("expModalSummary");
+    const bodyEl = document.getElementById("expModalBody");
+    const calcBtn = document.getElementById("expCalcBtn");
+    const bookBtn = document.getElementById("expBookBtn");
+    const waBtn = document.getElementById("expWaBtn");
+    const closeBtn = document.getElementById("expModalClose");
+    if (!modal || !scrim) return;
+
+    let currentKey = "interior";
+    let currentSubIdx = 0;
+
+    function updateModalActions() {
+      const data = EXPLORE_SERVICES[currentKey];
+      if (!data) return;
+      const sub = data.subtypes[currentSubIdx] || data.subtypes[0];
+      const msg = [
+        "Hi VRM 360 Designs, I would like an estimate & site visit:",
+        `• Category: ${data.title}`,
+        `• Requirement: ${sub.name}`
+      ].join("\n");
+      waBtn.href = `https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderExploreModal(key) {
+      const data = EXPLORE_SERVICES[key];
+      if (!data) return;
+      currentKey = key;
+      currentSubIdx = 0;
+
+      const cardSvg = document.querySelector(`.exp-card[data-exp-key="${key}"] .exp-card__icon svg`);
+      iconEl.innerHTML = cardSvg ? cardSvg.outerHTML : "";
+      eyebrowEl.textContent = data.eyebrow;
+      titleEl.textContent = data.title;
+      summaryEl.textContent = data.summary;
+
+      const subPillsHtml = data.subtypes.map((s, idx) =>
+        `<button type="button" class="exp-subpill ${idx === 0 ? 'is-active' : ''}" data-sub-idx="${idx}">${s.name}</button>`
+      ).join("");
+
+      const matrixHtml = data.matrix.map(row => `
+        <div class="exp-row">
+          <div class="exp-row__main">
+            <b>${row.name}</b>
+            <span>${row.meta}</span>
+          </div>
+          <div class="exp-row__rates">
+            ${row.rates.map(r => `<span class="exp-rate-pill ${r.hi ? 'is-hi' : ''}">${r.label}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const incHtml = data.inclusions.map(text => `
+        <div class="exp-inc">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>${text}</span>
+        </div>
+      `).join("");
+
+      bodyEl.innerHTML = `
+        <div>
+          <span class="exp-sec-label">Select Scope / Sub-Type</span>
+          <div class="exp-subtypes" id="expSubtypes">${subPillsHtml}</div>
+          <div class="exp-subnote" id="expSubNote">${data.subtypes[0].note}</div>
+        </div>
+        <div>
+          <span class="exp-sec-label">${data.matrixLabel}</span>
+          <div class="exp-matrix">${matrixHtml}</div>
+        </div>
+        <div>
+          <span class="exp-sec-label">Standard Process &amp; Inclusions</span>
+          <div class="exp-inclusions">${incHtml}</div>
+        </div>
+      `;
+
+      bodyEl.scrollTop = 0;
+      updateModalActions();
+    }
+
+    function openExploreModal(key) {
+      renderExploreModal(key);
+      scrim.classList.add("is-on");
+      scrim.setAttribute("aria-hidden", "false");
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("is-locked");
+    }
+
+    function closeExploreModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      scrim.classList.remove("is-on");
+      scrim.setAttribute("aria-hidden", "true");
+      const anyOpen = drawer.classList.contains("is-open") || lb.classList.contains("is-open");
+      if (!anyOpen) document.body.classList.remove("is-locked");
+    }
+
+    document.getElementById("exploreGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".exp-card[data-exp-key]");
+      if (card) openExploreModal(card.dataset.expKey);
+    });
+
+    bodyEl.addEventListener("click", (e) => {
+      const pill = e.target.closest(".exp-subpill[data-sub-idx]");
+      if (!pill) return;
+      const idx = parseInt(pill.dataset.subIdx, 10) || 0;
+      currentSubIdx = idx;
+      const data = EXPLORE_SERVICES[currentKey];
+      bodyEl.querySelectorAll(".exp-subpill").forEach(b => b.classList.toggle("is-active", b === pill));
+      const noteEl = document.getElementById("expSubNote");
+      if (noteEl && data && data.subtypes[idx]) noteEl.textContent = data.subtypes[idx].note;
+      updateModalActions();
+    });
+
+    calcBtn.addEventListener("click", () => {
+      const data = EXPLORE_SERVICES[currentKey];
+      const sub = data && (data.subtypes[currentSubIdx] || data.subtypes[0]);
+      const targetCalc = (sub && sub.calcSvc) || (data && data.calcSvc) || "Interior Fresh Painting";
+      closeExploreModal();
+      if (serviceTypeSel && Array.from(serviceTypeSel.options).some(o => o.value === targetCalc)) {
+        serviceTypeSel.value = targetCalc;
+        syncServiceFields();
+      }
+      const estSec = document.getElementById("estimate");
+      if (estSec) estSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    bookBtn.addEventListener("click", () => {
+      const data = EXPLORE_SERVICES[currentKey];
+      const sub = data && (data.subtypes[currentSubIdx] || data.subtypes[0]);
+      const targetBook = (sub && sub.bookSvc) || (data && data.bookSvc) || "Interior Fresh Painting";
+      closeExploreModal();
+      const bookSvcSel = document.querySelector('#leadForm select[name="service"]');
+      if (bookSvcSel && Array.from(bookSvcSel.options).some(o => o.value === targetBook)) {
+        bookSvcSel.value = targetBook;
+      }
+      const bookEl = document.getElementById("book") || document.getElementById("leadForm");
+      if (bookEl) bookEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    closeBtn.addEventListener("click", closeExploreModal);
+    scrim.addEventListener("click", closeExploreModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeExploreModal();
+    });
+  })();
 
   $('#year').textContent = new Date().getFullYear();
 
