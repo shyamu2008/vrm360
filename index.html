@@ -789,21 +789,102 @@ ul,ol{margin:0;padding:0;list-style:none}
   flex: 1;
 }
 
-.suite-card__price {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Interactive Pack Size Selector & Dynamic Price */
+.suite-pack-box {
   width: 100%;
-  padding: 5px 8px;
-  margin: 0 0 10px;
-  border-radius: 7px;
-  background: rgba(197, 160, 89, 0.12);
-  border: 1px solid rgba(166, 130, 62, 0.28);
-  color: #6B501B;
+  margin: 0 0 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.suite-pack-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7B7770;
+  line-height: 1;
+}
+
+.suite-pack-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.suite-pack-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.suite-pack-btn {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  background: rgba(245, 240, 231, 0.72);
+  color: #2B2A27;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.suite-pack-btn:hover {
+  border-color: rgba(166, 130, 62, 0.55);
+  color: #1C1B18;
+}
+
+.suite-pack-btn.is-active {
+  background: #1C1B18;
+  color: #F5F0E7;
+  border-color: #1C1B18;
+  font-weight: 700;
+}
+
+.suite-pack-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.2;
+  min-height: 20px;
+}
+
+.suite-pack-amount {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1C1B18;
+  letter-spacing: -0.01em;
+}
+
+.suite-pack-unit {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #6B665E;
+}
+
+.suite-pack-por {
   font-size: 11px;
   font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
+  color: #7B7770;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(43, 42, 39, 0.045);
+  border: 1px solid rgba(43, 42, 39, 0.12);
 }
 
 .suite-card__foot {
@@ -926,11 +1007,30 @@ ul,ol{margin:0;padding:0;list-style:none}
     font-size: 10px;
     margin-bottom: 6px;
   }
-  .suite-card__price {
+  .suite-pack-box {
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+  .suite-pack-label {
+    font-size: 8px;
+  }
+  .suite-pack-pills {
+    gap: 3px;
+  }
+  .suite-pack-btn {
+    padding: 4px 3px;
+    font-size: 9px;
+    border-radius: 5px;
+  }
+  .suite-pack-amount {
+    font-size: 14px;
+  }
+  .suite-pack-unit {
     font-size: 9.5px;
-    padding: 4px 5px;
-    margin-bottom: 8px;
-    line-height: 1.25;
+  }
+  .suite-pack-por {
+    font-size: 10px;
+    padding: 3px 8px;
   }
   .suite-card__foot {
     padding-top: 8px;
@@ -3303,92 +3403,303 @@ input[type=range]::-moz-range-thumb{
       return { body: "#FACC15", trim: "#1E3A8A", swatch: "#EAB308" };
     }
 
-    function resolveProductPricing(brand, name, cat, sub) {
-      const n = name;
-      // 1. Exact Asian Paints & Shared Matrix Products
-      if (/^(Acrylic Wall Putty|TruCare Super Putty|Polymer Putty|ReadyMix Primer Putty|One Pro Smooth Putty)$/i.test(n)) {
-        return { label: "Fresh ₹10/sq ft · Re-paint ₹7/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Putty" };
-      }
-      if (/^Tractor (Emulsion|Sparc|Sparc Advanced)$/i.test(n)) {
-        return { label: "Fresh ₹20/sq ft · Re-paint ₹12/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Tractor Emulsion" };
-      }
-      if (/^Apcolite.*Shyne/i.test(n) || /^Royale (Shine|Luxury Shyne)$/i.test(n)) {
-        return { label: "Fresh ₹35/sq ft · Re-paint ₹22/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Shine" };
-      }
-      if (/^Apcolite (All Protek|Advanced Premium Emulsion)$/i.test(n)) {
-        return { label: "Fresh ₹25/sq ft · Re-paint ₹15/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Premium Emulsion" };
-      }
-      if (/^Royale Glitz Ultra Matt$/i.test(n)) {
-        return { label: "Fresh ₹40/sq ft · Re-paint ₹24/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Matt" };
-      }
-      if (/^Royale (Glitz|Atmos|Aspira)$/i.test(n)) {
-        return { label: "Fresh ₹45/sq ft · Re-paint ₹32/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Atmos" };
-      }
-      if (/^Royale Health Shield$/i.test(n)) {
-        return { label: "Fresh ₹35/sq ft · Re-paint ₹25/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Health Shield" };
-      }
-      if (/^Royale (Luxury|Advanced Luxury Emulsion)$/i.test(n)) {
-        return { label: "Fresh ₹35/sq ft · Re-paint ₹20/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
-      }
-      if (/^Ace (Emulsion|Sparc|Sparc Colours|Sparc Advanced|Sparc Exterior Emulsion|Power\+|Advanced)$/i.test(n)) {
-        return { label: "Fresh ₹20/sq ft · Re-paint ₹15/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Ace Emulsion" };
-      }
-      if (/^Apex (Emulsion|Weatherproof|Dust Proof Emulsion|Shyne Dust Proof|Advanced Dust Proof)$/i.test(n)) {
-        return { label: "Fresh ₹28/sq ft · Re-paint ₹18/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Emulsion" };
-      }
-      if (/^Ultima Stretch$/i.test(n)) {
-        return { label: "Fresh ₹32/sq ft · Re-paint ₹20/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Ultima" };
-      }
-      if (/^(Apex Ultima Protek Top Coat|Ultima Allura (Graniza|Torino|Venezio))$/i.test(n)) {
-        return { label: "Fresh ₹35/sq ft · Re-paint ₹25/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Ultima Protek" };
-      }
-      if (/^Woodtech Melamine$/i.test(n)) {
-        return { label: "₹160/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: "Melamine Polish" };
-      }
-      if (/^(WoodTech Aquadur PU Exterior|WoodTech Emporio PU Clear|WoodTech Emporio Gold PU Clear|WoodTech Emporio Regal PU Clear|Woodtech Aquadur PU Interior|Woodtech PU Interior|Woodtech PU Exterior|Duco PU Sealer Interior|Duco PU Exterior)$/i.test(n)) {
-        return { label: "₹250/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: /Duco/i.test(n) ? "Duco" : "PU Polish" };
-      }
+    const COLOURDRIVE_PACK_PRICES = {
+      /* ── ASIAN PAINTS ── */
+      "asian|Apex Shyne Dust Proof": "Price on Request",
+      "asian|Apex Dust Proof Emulsion": "Price on Request",
+      "asian|Ace Sparc Colours": "Price on Request",
+      "asian|Ace Power+": "Price on Request",
+      "asian|Ace Sparc Advanced": "Price on Request",
+      "asian|Ace Sparc Exterior Emulsion": "Price on Request",
+      "asian|Apex Weatherproof": "Price on Request",
+      "asian|Apex Advanced Dust Proof": "Price on Request",
+      "asian|Ultima Stretch": "Price on Request",
+      "asian|Ace Emulsion": "1L ₹161 | 4L ₹611 | 10L ₹1,439 | 20L ₹2,702",
+      "asian|Apex Ultima Protek Top Coat": "1L ₹458 | 4L ₹1,660 | 20L ₹7,328",
+      "asian|Ace Advanced": "1L ₹161 | 4L ₹607 | 10L ₹1,434 | 20L ₹2,668",
+      "asian|Apex Tile Guard": "1L ₹420 | 4L ₹1,011 | 10L ₹2,387 | 20L ₹4,666",
+      "asian|Neobharat": "Price on Request",
+      "asian|Royale Glitz Ultra Matt": "1L ₹650 | 4L ₹2,290 | 10L ₹9,200 | 20L ₹10,227",
+      "asian|Royale Glitz": "Price on Request",
+      "asian|Royale Advanced Luxury Emulsion": "Price on Request",
+      "asian|Apcolite Shyne All Protek": "20L ₹7,500",
+      "asian|Apcolite All Protek": "10L ₹3,400",
+      "asian|Apcolite Advanced Shyne Premium Emulsion": "1L ₹290 | 4L ₹1,120 | 10L ₹2,650 | 20L ₹4,900",
+      "asian|Apcolite Advanced Premium Emulsion": "1L ₹269 | 4L ₹1,037 | 10L ₹2,528 | 20L ₹4,883",
+      "asian|Tractor Sparc Advanced": "10L ₹1,499 | 20L ₹1,980",
+      "asian|Tractor Sparc": "1L ₹316 | 4L ₹420 | 10L ₹1,200 | 20L ₹2,250",
+      "asian|Royale Luxury Shyne": "1L ₹471 | 4L ₹1,843 | 10L ₹4,562 | 20L ₹8,996",
+      "asian|Ultima Allura Torino": "10kg ₹2,465 | 25kg ₹5,725",
+      "asian|Apex Floor Guard": "1L ₹321 | 4L ₹1,237",
+      "asian|Smartcare Damp Sheath Exterior": "4L ₹860 | 20L ₹3,200",
+      "asian|Smartcare Damp Proof Xtreme": "Price on Request",
+      "asian|Smartcare Damp Proof": "Price on Request",
+      "asian|Smartcare Damp Sheath Interior": "1L ₹273 | 4L ₹863 | 10L ₹3,700 | 20L ₹5,998",
+      "asian|Smartcare Hydroloc Xtreme": "1L ₹510 | 4L ₹1,650",
+      "asian|Smartcare Tile Grout-Epoxy Based": "1L ₹380",
+      "asian|SmartCare Tile Grout-Cement Based": "1L ₹280",
+      "asian|Smartcare Crack Seal": "1L ₹250",
+      "asian|Decoprime Advanced Cement Primer": "1L ₹205 | 4L ₹725 | 10L ₹1,800 | 20L ₹3,300",
+      "asian|Acrylic Wall Putty": "1L ₹70 | 5L ₹325 | 10L ₹605 | 20L ₹1,123 | 25L ₹1,271",
+      "asian|Smartcare Tile Primer": "1L ₹418 | 5L ₹1,979",
+      "asian|Trucare Interior Wall Primer Solvent": "1L ₹174 | 4L ₹652 | 10L ₹1,542 | 20L ₹2,934",
+      "asian|TruCare Super Putty": "5kg ₹155 | 30kg ₹624",
+      "asian|Smartcare Primero": "1L ₹206 | 4L ₹756 | 20L ₹3,206",
+      "asian|Trucare Exterior Wall Primer": "1L ₹148 | 4L ₹566 | 10L ₹1,338 | 20L ₹2,574",
+      "asian|WoodTech Aquadur PU Exterior": "Price on Request",
+      "asian|WoodTech Emporio PU Clear": "Price on Request",
+      "asian|WoodTech Emporio Gold PU Clear": "Price on Request",
+      "asian|WoodTech Polyester Gold": "Price on Request",
+      "asian|WoodTech Emporio Regal PU Clear": "Price on Request",
+      "asian|Apcolite Premium Satin Enamel": "Price on Request",
+      "asian|Apcolite Premium Gloss": "Price on Request",
+      "asian|Woodtech Melamine": "1L ₹280 | 4L ₹1,070 | 20L ₹4,900",
+      "asian|Woodtech Aquadur PU Interior": "1L ₹750 | 4L ₹2,850",
+      "asian|Woodtech PU Interior": "1L ₹560 | 4L ₹2,200 | 10L ₹5,300 | 20L ₹10,400",
+      "asian|Woodtech Genie Polish": "0.2L ₹60 | 0.5L ₹110 | 1L ₹200 | 5L ₹950",
+      "asian|Woodtech Touchwood Interior": "0.2L ₹60 | 0.5L ₹130 | 1L ₹240 | 4L ₹900",
+      "asian|Woodtech Polyster": "1kg ₹640 | 5kg ₹2,500 | 25kg ₹14,000",
+      "asian|Woodtech PU Exterior": "1L ₹670 | 4L ₹2,600 | 10L ₹6,300 | 20L ₹12,300",
+      "asian|Woodtech Wood Stains": "0.5L ₹40 | 1L ₹320 | 5L ₹1,500",
+      "asian|Apcolite Premium Satin Emulsion": "1L ₹297 | 4L ₹1,152 | 20L ₹5,507",
+      "asian|Ultima Allura Graniza": "30L ₹9,332",
+      "asian|Ultima Allura Venezio": "10kg ₹2,004 | 25kg ₹4,809 | 30kg ₹5,611",
+      "asian|Viroprotek Hand & Surface Sanitizers": "0.5L ₹200",
 
-      // 2. Specialty & Category-Driven Matrix Rules
-      if (/Viroprotek|Deep Cleaning/i.test(cat + " " + n)) {
-        return { label: "Service / Pack Quote", svc: "Interior Fresh Painting", bookSvc: "Deep Cleaning", optMatch: "" };
-      }
-      if (/Momento Dzine|Velvet Touch Trends (Glitter|NY Metallic)|^Beauty Gold$/i.test(n) || /Texture/i.test(sub || cat)) {
-        return { label: "From ₹85/sq ft", svc: "Wall Texture", bookSvc: "Wall Texture", optMatch: "" };
-      }
-      if (/^(Smartcare Damp|Smartcare Hydroloc|SmartCare Tile Grout|Smartcare Tile Grout|Smartcare Crack Seal|Newcoat|Raincoat|Excel Rain Guard|WeatherShield Waterproof|TileShield|Apex Tile Guard|Excel Tile Guard|Roof Coating)/i.test(n) || /Waterproofing/i.test(cat)) {
-        return { label: "From ₹35–₹65/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Waterproofing", optMatch: "Apex Ultima Protek" };
-      }
-      if (/^(WoodTech Polyester|Woodtech Genie|Woodtech Touchwood|Woodtech Polyster|Woodtech Wood Stains|Wonderwood|Woodguard PU|Wood Stain|Interior Sanding Sealer NC|PU Super Gloss Enamel|Exterior Two Pack Clear PU)/i.test(n) || /Wood Polish/i.test(sub || "")) {
-        return { label: "₹160–₹250/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: "PU Polish" };
-      }
-      if (/Primer|Smoothover|Filler/i.test(sub + " " + cat + " " + n)) {
-        const isExtP = /Exterior/i.test(sub + " " + n);
-        return { label: "₹8–₹12/sq ft", svc: isExtP ? "Exterior Fresh Painting" : "Interior Fresh Painting", bookSvc: isExtP ? "Exterior Fresh Painting" : "Interior Fresh Painting", optMatch: "Putty" };
-      }
-      if (/Enamel|Bodelac|Super Satin|Gloss Stay Bright|5 in 1 Super Gloss|Aluminium Paint|Stone Tile Top Coat/i.test(cat + " " + n)) {
-        return { label: "₹22–₹30/sq ft", svc: "Wood Polish", bookSvc: "Wood Polish", optMatch: "Melamine Polish" };
-      }
+      /* ── JSW PAINTS ── */
+      "jsw|Pixa elegant Exteriors": "1L ₹185",
+      "jsw|Aurus Regal Exteriors": "1L ₹310",
+      "jsw|Halo Majestic Exteriors": "1L ₹430",
+      "jsw|Pixa Joy Classic Interiors": "1L ₹130",
+      "jsw|Pixa Elegant Interiors": "1L ₹160",
+      "jsw|Aurus Regal Interiors": "1L ₹310",
+      "jsw|Halo Majestic Interiors": "1L ₹515",
 
-      // 3. Remaining Brand Exterior Tier Rules
+      /* ── NIPPON PAINT ── */
+      "nippon|Aqua Bodelac": "Price on Request",
+      "nippon|Bodelac": "Price on Request",
+      "nippon|Satin Enamel": "Price on Request",
+      "nippon|Durafresh Solo": "Price on Request",
+      "nippon|Weatherbond Pro": "Price on Request",
+      "nippon|Shogun": "1L ₹183 | 4L ₹690 | 10L ₹1,642 | 20L ₹3,080",
+      "nippon|Samurai": "1L ₹224 | 4L ₹852 | 10L ₹2,036 | 20L ₹3,827",
+      "nippon|Sumo Xtra": "1L ₹309 | 4L ₹1,177 | 10L ₹2,811 | 20L ₹5,376",
+      "nippon|Exterior Painting": "Price on Request",
+      "nippon|Weatherbond Advance": "1L ₹503 | 4L ₹1,964 | 10L ₹4,754 | 20L ₹9,283",
+      "nippon|Breeze Star": "Price on Request",
+      "nippon|Matex Ez Wash": "Price on Request",
+      "nippon|Satin Glo Prime": "4L ₹3,300 | 20L ₹13,000",
+      "nippon|Kidz": "3L ₹2,600 | 4L ₹2,800",
+      "nippon|Breeze": "1L ₹155 | 4L ₹576 | 10L ₹1,332 | 20L ₹2,530",
+      "nippon|Vinilex": "1L ₹200 | 4L ₹742 | 10L ₹1,729 | 20L ₹3,318",
+      "nippon|Matex Gold": "1L ₹307 | 4L ₹1,183 | 10L ₹2,887 | 20L ₹5,590",
+      "nippon|Spotless NXT": "1L ₹453 | 4L ₹1,750 | 10L ₹4,236 | 20L ₹8,330",
+      "nippon|Satin Glo Auro": "1L ₹510 | 4L ₹1,996 | 10L ₹4,931 | 20L ₹9,743",
+      "nippon|Satin Glo +": "1L ₹557 | 4L ₹2,187 | 10L ₹5,421 | 20L ₹10,720",
+      "nippon|Odour Less Aircare": "1L ₹591 | 5L ₹2,304",
+      "nippon|Momento Dzine": "0.5L ₹621 | 1L ₹1,231",
+      "nippon|Roof Coating": "4L ₹655 | 20L ₹3,037",
+
+      /* ── DULUX PAINTS ── */
+      "dulux|Promise Interior": "Price on Request",
+      "dulux|Super Cover": "Price on Request",
+      "dulux|Super Clean 3 in 1": "Price on Request",
+      "dulux|Velvet Touch Pearl Glo": "Price on Request",
+      "dulux|Velvet Touch Diamond Glo": "1L ₹433 | 4L ₹1,678 | 10L ₹4,012 | 20L ₹7,949",
+      "dulux|Rainbow Colours": "1L ₹150 | 4L ₹550 | 10L ₹1,150 | 20L ₹2,150",
+      "dulux|ICI Acrylic": "5kg ₹245 | 10kg ₹444 | 20kg ₹811",
+      "dulux|ICI Magik": "1L ₹68 | 2L ₹130 | 5L ₹304 | 10L ₹553 | 20L ₹1,025",
+      "dulux|ICI Dulux Lustre Finish": "Price on Request",
+      "dulux|Dulux Super Smooth": "1L ₹223 | 4L ₹895 | 10L ₹2,137 | 20L ₹4,179",
+      "dulux|ICI Dulux 3 in 1": "1L ₹276 | 4L ₹1,096 | 10L ₹2,710 | 20L ₹5,226",
+      "dulux|Dulux Guardian": "1L ₹305 | 4L ₹1,186 | 10L ₹2,912 | 20L ₹5,708",
+      "dulux|Velvet Touch Trends Persian Silk": "1L ₹915",
+      "dulux|Weathershield Powerflexx": "1L ₹405 | 4L ₹1,426 | 10L ₹3,291 | 20L ₹6,341",
+      "dulux|Premium Exterior Emulsion": "1L ₹300 | 4L ₹1,150 | 10L ₹2,500 | 20L ₹4,800",
+      "dulux|Weathershield Protect": "1L ₹213 | 4L ₹812 | 10L ₹1,935 | 20L ₹3,687",
+      "dulux|WeatherShield Ultra Clean": "1L ₹283 | 20L ₹5,060",
+      "dulux|WeatherShield Waterproof": "Price on Request",
+      "dulux|TileShield": "Price on Request",
+      "dulux|WeatherShield Max": "1L ₹306 | 4L ₹1,170 | 10L ₹2,833 | 20L ₹5,518",
+      "dulux|WeatherShield Sunreflect": "Price on Request",
+      "dulux|ICI Dulux Promise": "1L ₹134 | 4L ₹514 | 10L ₹1,218 | 20L ₹2,261",
+      "dulux|Velvet Touch Trends Glitter": "1L ₹772",
+      "dulux|Velvet Touch Trends NY Metallic": "1L ₹1,035",
+      "dulux|Duco PU Sealer Interior": "1L ₹426",
+      "dulux|Super Satin": "1L ₹221 | 4L ₹853 | 10L ₹2,095 | 20L ₹4,095",
+      "dulux|Duco PU Exterior": "1L ₹506 | 4L ₹1,972",
+      "dulux|Gloss Stay Bright Enamel": "1L ₹282 | 4L ₹1,052 | 20L ₹4,826",
+      "dulux|5 in 1 Super Gloss": "1L ₹242 | 4L ₹927 | 10L ₹2,217 | 20L ₹4,309",
+      "dulux|Woodguard PU Exterior": "1L ₹650 | 4L ₹2,500",
+      "dulux|Smoothover": "4L ₹465 | 15L ₹1,651 | 20L ₹2,100",
+      "dulux|Promise Primer": "4L ₹820 | 10L ₹1,850 | 20L ₹3,300",
+
+      /* ── NEROLAC PAINTS ── */
+      "nerolac|Beauty Smooth Finish": "1L ₹105 | 4L ₹389 | 10L ₹894 | 20L ₹1,668",
+      "nerolac|Impressions Ultra Fresh": "1L ₹325 | 4L ₹1,245 | 10L ₹2,912 | 20L ₹5,574",
+      "nerolac|Impressions Ultra HD": "1L ₹325 | 4L ₹1,245 | 10L ₹2,912 | 20L ₹5,574",
+      "nerolac|Pearls Lustre Finish (Water Based Paint)": "1L ₹268",
+      "nerolac|Pearls Lustre Finish (Solvent Based Paint)": "1L ₹268 | 4L ₹1,041 | 10L ₹2,568 | 20L ₹5,043",
+      "nerolac|Pearls Emulsion": "1L ₹280 | 4L ₹1,101 | 10L ₹2,723 | 20L ₹5,264",
+      "nerolac|Beauty Sheen": "1L ₹325 | 4L ₹1,245 | 10L ₹2,912 | 20L ₹5,574",
+      "nerolac|Beauty Gold Metallic": "1L ₹325 | 4L ₹1,245 | 10L ₹2,912 | 20L ₹5,574",
+      "nerolac|Beauty Gold Washable": "1L ₹325 | 4L ₹1,245 | 10L ₹2,912 | 20L ₹5,574",
+      "nerolac|Beauty Ceiling Emulsion": "1L ₹325 | 4L ₹1,245 | 10L ₹2,912 | 20L ₹5,574",
+      "nerolac|Beauty Acrylic Distemper": "1kg ₹74 | 2kg ₹132 | 5kg ₹308 | 10kg ₹551 | 20kg ₹997",
+      "nerolac|Little Master": "1L ₹137 | 4L ₹660 | 10L ₹1,156 | 20L ₹2,211",
+      "nerolac|Beauty Silver": "1L ₹194 | 4L ₹589 | 10L ₹1,822 | 20L ₹3,542",
+      "nerolac|Lotus Touch": "1L ₹310 | 4L ₹1,200 | 10L ₹29,250 | 20L ₹5,680",
+      "nerolac|Impressions Disney": "Price on Request",
+      "nerolac|Impressions Mettalic Finish": "Price on Request",
+      "nerolac|Impressions 24 Carat": "1L ₹440 | 4L ₹1,725 | 10L ₹4,250 | 20L ₹8,380",
+      "nerolac|Impressions Eco Clean": "1L ₹510 | 4L ₹1,920 | 10L ₹4,800 | 20L ₹9,460",
+      "nerolac|Impressions Metallic Finish": "Price on Request",
+      "nerolac|Impressions Ideaz": "0.2L ₹180 | 1L ₹485 | 4L ₹2,900",
+      "nerolac|Excel Mica Marble": "1L ₹355 | 4L ₹1,369 | 10L ₹3,348 | 20L ₹6,435",
+      "nerolac|Excel Everlast": "1L ₹212 | 4L ₹810 | 10L ₹1,923 | 20L ₹3,659",
+      "nerolac|Suraksha Superior Protection": "Price on Request",
+      "nerolac|Suraksha Plus": "1L ₹180 | 4L ₹686 | 10L ₹1,616 | 20L ₹3,038",
+      "nerolac|Suraksha Advanced": "1L ₹196 | 4L ₹761 | 10L ₹1,793 | 20L ₹3,469",
+      "nerolac|Excel Anti Peel": "1L ₹170 | 4L ₹650 | 10L ₹1,350 | 20L ₹2,700",
+      "nerolac|Excel Total Mettalic": "Price on Request",
+      "nerolac|Excel Tile Guard": "1L ₹283 | 4L ₹1,109 | 10L ₹2,706 | 20L ₹5,237",
+      "nerolac|Excel Total": "1L ₹441 | 4L ₹1,729 | 10L ₹4,194 | 20L ₹8,103",
+      "nerolac|Impressions Enamel": "Price on Request",
+      "nerolac|Synthetic Enamel Hi-Gloss": "Price on Request",
+      "nerolac|Satin Enamel Smooth Finish": "Price on Request",
+      "nerolac|Excel Rain Guard Horizontal Walls": "4L ₹954 | 20L ₹3,770",
+      "nerolac|Excel Rain Guard Vertical Walls": "1L ₹367 | 4L ₹1,334 | 20L ₹5,896",
+      "nerolac|Wonderwood NC Sanding Sealer": "20L ₹2,889",
+      "nerolac|ReadyMix Primer Putty": "1kg ₹56 | 5kg ₹270 | 10kg ₹487 | 20kg ₹901",
+      "nerolac|Exterior Primer": "20L ₹1,883",
+      "nerolac|Wonderwood Clear Lacquer": "1L ₹182 | 4L ₹705 | 20L ₹3,496",
+      "nerolac|Impressions Glitter": "0.2L ₹120 | 1L ₹534",
+      "nerolac|Beauty Gold": "1L ₹313 | 4L ₹1,207 | 10L ₹2,851 | 20L ₹5,507",
+
+      /* ── SHALIMAR PAINTS ── */
+      "shalimar|Premium Acrylic Distemper": "1L ₹80",
+      "shalimar|No 1 Silk Emulsion": "1L ₹142 | 20L ₹168",
+      "shalimar|Super Acrylic Emulsion": "1L ₹264 | 20L ₹319",
+      "shalimar|Husain Premimum Acrylic Emulsion": "1L ₹424 | 20L ₹444",
+      "shalimar|Shaktiman": "1L ₹154 | 4L ₹218",
+      "shalimar|Xtra Exterior": "Price on Request",
+      "shalimar|Xtra Maximum": "1L ₹345",
+      "shalimar|Self Clean": "Price on Request",
+
+      /* ── BIRLA OPUS PAINTS ── */
+      "opus|Calista Ever Wash": "Price on Request",
+      "opus|Calista Ever Clear Matt": "Price on Request",
+      "opus|Calista Pro White Primer": "Price on Request",
+      "opus|Calista Ever Wash Shine": "Price on Request",
+      "opus|Calista Ever Clear": "Price on Request",
+      "opus|One Pure Elegance Shine": "Price on Request",
+      "opus|One Pro Smooth Primer": "Price on Request",
+      "opus|One Pure Elegance": "Price on Request",
+      "opus|One Pure Legend": "Price on Request",
+      "opus|One Pro Smooth Putty": "Price on Request",
+      "opus|One True Life": "Price on Request",
+      "opus|Calista Neo Star Shine": "Price on Request",
+
+      /* ── INDIGO PAINTS ── */
+      "indigo|Metallic Emulsion": "0.1L ₹119 | 0.2L ₹200 | 0.5L ₹437 | 1L ₹748 | 4L ₹2,620 | 10L ₹5,760",
+      "indigo|Bright Ceiling Coat Platinum": "1L ₹354 | 4L ₹1,360 | 10L ₹3,310 | 20L ₹6,430",
+      "indigo|Luxury Interior Emulsion": "1L ₹569 | 4L ₹2,230 | 10L ₹5,465 | 20L ₹10,565",
+      "indigo|Floracem": "5L ₹225 | 20L ₹710 | 25L ₹870",
+      "indigo|Acrylic Distemper Silver": "2kg ₹150 | 5kg ₹352 | 10kg ₹580 | 20kg ₹1,065",
+      "indigo|Dirtproof Waterproof Exterior Laminate": "1L ₹480 | 4L ₹1,880 | 10L ₹4,515 | 20L ₹8,740",
+      "indigo|Exterior Emulsion Gold": "0.5L ₹114 | 1L ₹207 | 4L ₹785 | 10L ₹1,800 | 20L ₹3,360",
+      "indigo|Zinc Chormate Primer": "0.5L ₹108 | 1L ₹201 | 4L ₹780 | 20L ₹3,765",
+      "indigo|Exterior Wall Primer": "1L ₹161 | 4L ₹615 | 10L ₹1,500 | 20L ₹2,920",
+      "indigo|Polymer Putty": "5kg ₹220 | 20kg ₹690 | 40kg ₹1,240",
+      "indigo|WT Sealer Primer": "1L ₹192 | 4L ₹765 | 10L ₹1,725 | 20L ₹3,340",
+      "indigo|WT Cement Primer Gold": "1L ₹144 | 4L ₹547 | 10L ₹1,280 | 20L ₹2,475",
+      "indigo|Single Pack Epoxy Primer": "0.5L ₹210 | 1L ₹410 | 4L ₹1,590",
+      "indigo|Knifing Paste Filler": "0.5kg ₹89 | 1kg ₹157 | 5kg ₹724 | 20kg ₹2,760",
+      "indigo|Aluminium Paint": "0.2L ₹85 | 0.5L ₹188 | 1L ₹358",
+      "indigo|Wood Stain": "0.1L ₹45 | 0.5L ₹220",
+      "indigo|Stone Tile Top Coat": "1L ₹347 | 4L ₹1,318",
+      "indigo|Interior Sanding Sealer NC": "0.5L ₹132 | 1L ₹254 | 4L ₹999",
+      "indigo|PU Super Gloss Enamel": "0.05L ₹29 | 0.1L ₹45 | 0.2L ₹85 | 0.5L ₹156 | 1L ₹295 | 4L ₹1,150 | 10L ₹2,775 | 20L ₹5,400",
+      "indigo|Exterior Two Pack Clear PU": "1L ₹955",
+
+      /* ── DR. FIXIT ── */
+      "drfixit|Newcoat Cool": "4L ₹1,990 | 20L ₹9,420",
+      "drfixit|Raincoat WPC": "1L ₹450 | 4L ₹1,525 | 10L ₹3,550 | 20L ₹6,810",
+      "drfixit|Raincoat Select": "1L ₹635 | 4L ₹2,250 | 10L ₹5,570 | 20L ₹10,800",
+      "drfixit|Newcoat": "1L ₹1,485 | 20L ₹6,840"
+    };
+
+    function resolveQuoteMapping(brand, name, cat, sub) {
+      if (/Putty/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: "Putty" };
+      if (/Tractor/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: "Tractor Emulsion" };
+      if (/Apcolite/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: /Shyne/i.test(name) ? "Royale Shine" : "Premium Emulsion" };
+      if (/Royale.*Ultra Matt|Royale Matt/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: "Royale Matt" };
+      if (/Royale Health Shield/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: "Royale Health Shield" };
+      if (/Royale (Glitz|Atmos|Aspira)/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: "Royale Atmos" };
+      if (/Royale Luxury Shyne/i.test(name)) return { svc: "Interior Fresh Painting", optMatch: "Royale Shine" };
+      if (/Woodtech Melamine/i.test(name)) return { svc: "Wood Polish", optMatch: "Melamine Polish" };
+      if (/Duco PU/i.test(name)) return { svc: "Wood Polish", optMatch: "Duco" };
+      if (/WoodTech|Woodtech|Wonderwood|Woodguard|Wood Stain|Sanding Sealer|PU Super/i.test(name)) return { svc: "Wood Polish", optMatch: "PU Polish" };
+      if (/Momento|Trends (Glitter|NY Metallic)|Allura (Graniza|Venezio)|^Beauty Gold$/i.test(name) || /Texture/i.test(sub || cat)) return { svc: "Wall Texture", optMatch: "" };
       if (/Exterior/i.test(cat)) {
-        if (/^(Pixa elegant Exteriors|Shogun|Samurai|ICI Dulux Promise|Premium Exterior Emulsion|Suraksha Superior Protection|Suraksha Plus|Suraksha Advanced|Shaktiman|Xtra Exterior|Calista Neo Star Shine)$/i.test(n)) {
-          return { label: "Fresh ₹20–₹24/sq ft · Re-paint ₹15/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Ace Emulsion" };
-        }
-        return { label: "Fresh ₹28–₹35/sq ft · Re-paint ₹18–₹25/sq ft", svc: "Exterior Fresh Painting", bookSvc: "Exterior Fresh Painting", optMatch: "Apex Ultima" };
+        if (/Protek/i.test(name)) return { svc: "Exterior Fresh Painting", optMatch: "Apex Ultima Protek" };
+        if (/Ultima/i.test(name)) return { svc: "Exterior Fresh Painting", optMatch: "Apex Ultima" };
+        if (/Apex/i.test(name)) return { svc: "Exterior Fresh Painting", optMatch: "Apex Emulsion" };
+        return { svc: "Exterior Fresh Painting", optMatch: "Ace Emulsion" };
       }
+      if (/Waterproof|Raincoat|Newcoat/i.test(cat + " " + name)) return { svc: "Exterior Fresh Painting", optMatch: "Apex Ultima Protek" };
+      return { svc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
+    }
 
-      // 4. Remaining Brand Interior Tier Rules (Economy / Mid-Tier / Luxury)
-      if (/^(Neobharat|Beauty Acrylic Distemper|Little Master|Breeze|Breeze Star|Acrylic Distemper Silver|Premium Acrylic Distemper|ICI Acrylic|ICI Magik)$/i.test(n)) {
-        return { label: "Fresh ₹18–₹20/sq ft · Re-paint ₹12/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Tractor Emulsion" };
+    function formatPackUnit(rawUnit) {
+      return rawUnit.replace(/(\d)([a-zA-Z]+)$/, "$1 $2");
+    }
+
+    function parsePackOptions(priceLabel) {
+      if (!priceLabel || priceLabel === "Price on Request") return [];
+      return priceLabel.split(/\s*\|\s*/).map(part => {
+        const idx = part.indexOf(" ");
+        if (idx === -1) return { size: formatPackUnit(part), price: part };
+        return {
+          size: formatPackUnit(part.slice(0, idx)),
+          price: part.slice(idx + 1).trim()
+        };
+      });
+    }
+
+    function getDefaultPackIndex(packs) {
+      if (!packs.length) return -1;
+      const idx4L = packs.findIndex(p => /^4\s*L$/i.test(p.size));
+      if (idx4L !== -1) return idx4L;
+      const idx1L = packs.findIndex(p => /^1\s*L$/i.test(p.size));
+      if (idx1L !== -1) return idx1L;
+      return 0;
+    }
+
+    function renderPackSelectorHTML(priceLabel) {
+      const packs = parsePackOptions(priceLabel);
+      if (!packs.length) {
+        return `
+          <div class="suite-pack-box">
+            <span class="suite-pack-label">PACK SIZE</span>
+            <div class="suite-pack-readout"><span class="suite-pack-por">Price on Request</span></div>
+          </div>`;
       }
-      if (/^(Promise Interior|Super Cover|Super Clean 3 in 1|Dulux Super Smooth|Rainbow Colours|ICI Dulux 3 in 1|Matex Ez Wash|Vinilex|Beauty Smooth Finish|Beauty Silver|Beauty Ceiling Emulsion|Pearls Emulsion|Beauty Sheen|Beauty Gold Washable|Lotus Touch|Calista Ever Wash|Calista Ever Wash Shine|Calista Ever Clear|Calista Ever Clear Matt|No 1 Silk Emulsion|Super Acrylic Emulsion|Pixa Joy Classic Interiors|Pixa Elegant Interiors|Floracem|Bright Ceiling Coat Platinum)$/i.test(n)) {
-        return { label: "Fresh ₹25/sq ft · Re-paint ₹15/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Premium Emulsion" };
-      }
-      if (/^Apex Floor Guard$/i.test(n)) {
-        return { label: "Fresh ₹32/sq ft · Re-paint ₹20/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
-      }
-      return { label: "Fresh ₹35–₹45/sq ft · Re-paint ₹20–₹32/sq ft", svc: "Interior Fresh Painting", bookSvc: "Interior Fresh Painting", optMatch: "Royale Luxury" };
+      const defIdx = getDefaultPackIndex(packs);
+      const activePack = packs[defIdx];
+      return `
+        <div class="suite-pack-box">
+          <span class="suite-pack-label">PACK SIZE</span>
+          <div class="suite-pack-pills" role="group" aria-label="Select pack size">
+            ${packs.map((p, i) => `
+              <button type="button" class="suite-pack-btn${i === defIdx ? ' is-active' : ''}" data-pack-size="${p.size}" data-pack-price="${p.price}" aria-pressed="${i === defIdx ? 'true' : 'false'}">${p.size}</button>
+            `).join("")}
+          </div>
+          <div class="suite-pack-readout">
+            <span class="suite-pack-amount">${activePack.price}</span>
+            <span class="suite-pack-unit">/ ${activePack.size}</span>
+          </div>
+        </div>`;
     }
 
     function catItems(cat, rows, brandKey) {
@@ -3399,15 +3710,15 @@ input[type=range]::-moz-range-thumb{
         const def = CAT_META[cat] || { swatch: "#E5E0D8", tag: "Luxury wall coat" };
         const st = SUB_STYLE[sub] || def;
         const acc = resolveProductAccent(brandKey, name, cat, st.swatch);
-        const priceInfo = resolveProductPricing(brandKey, name, cat, sub);
+        const packPrice = COLOURDRIVE_PACK_PRICES[`${brandKey}|${name}`] || "Price on Request";
+        const qMap = resolveQuoteMapping(brandKey, name, cat, sub);
         return {
           cat,
           sub,
           sheen: getShortTagline(name, cat, sub),
-          priceLabel: priceInfo.label,
-          quoteSvc: priceInfo.svc,
-          quoteBookSvc: priceInfo.bookSvc,
-          quoteOptMatch: priceInfo.optMatch,
+          priceLabel: packPrice,
+          quoteSvc: qMap.svc,
+          quoteOptMatch: qMap.optMatch,
           swatch: acc.swatch,
           accent: acc,
           name
@@ -4175,7 +4486,12 @@ input[type=range]::-moz-range-thumb{
 
       document.getElementById("suiteCount").textContent = `${filtered.length} ${filtered.length === 1 ? 'Product' : 'Products'}`;
       mbCounter = 0;
-      gridEl.innerHTML = filtered.map(item => `
+      gridEl.innerHTML = filtered.map(item => {
+        const packs = parsePackOptions(item.priceLabel);
+        const defIdx = getDefaultPackIndex(packs);
+        const defPack = defIdx >= 0 ? packs[defIdx] : null;
+        const initQuoteRate = defPack ? `${defPack.size} — ${defPack.price}` : "Price on Request";
+        return `
         <article class="suite-card">
           <div class="suite-card__head">
             <span class="suite-card__tag">${item.sub || item.cat}</span>
@@ -4186,13 +4502,13 @@ input[type=range]::-moz-range-thumb{
           </div>
           <h4 class="suite-card__name">${item.name}</h4>
           <p class="suite-card__tagline">${item.sheen}</p>
-          <div class="suite-card__price">${item.priceLabel}</div>
+          ${renderPackSelectorHTML(item.priceLabel)}
           <div class="suite-card__foot">
             <span class="suite-card__brand">${data.name}</span>
-            <a href="#book" class="suite-card__link" data-quote-brand="${brandKey}" data-quote-cat="${item.cat}" data-quote-name="${item.name}" data-quote-rate="${item.priceLabel}" data-quote-svc="${item.quoteSvc}" data-quote-book="${item.quoteBookSvc}" data-quote-opt="${item.quoteOptMatch}">Get Quote →</a>
+            <a href="#estimate" class="suite-card__link" data-quote-brand="${brandKey}" data-quote-cat="${item.cat}" data-quote-name="${item.name}" data-quote-rate="${initQuoteRate}" data-quote-size="${defPack ? defPack.size : ''}" data-quote-price="${defPack ? defPack.price : 'Price on Request'}" data-quote-svc="${item.quoteSvc}" data-quote-opt="${item.quoteOptMatch}">Get Quote →</a>
           </div>
-        </article>
-      `).join("");
+        </article>`;
+      }).join("");
 
       // 5. Trigger Top Lid Open/Close Animation
       if (popLid) {
@@ -4242,25 +4558,43 @@ input[type=range]::-moz-range-thumb{
       renderStudio(activeBrand, false);
     });
 
-    // "Get Quote" Card Action -> Pass Product & Rate to Quotation Calculator & Booking Form
+    // Interactive Pack Size Pills & "Get Quote" Card Action
     gridEl.addEventListener("click", (e) => {
+      const packBtn = e.target.closest(".suite-pack-btn");
+      if (packBtn) {
+        const card = packBtn.closest(".suite-card");
+        if (!card) return;
+        card.querySelectorAll(".suite-pack-btn").forEach(b => {
+          const isTarget = b === packBtn;
+          b.classList.toggle("is-active", isTarget);
+          b.setAttribute("aria-pressed", isTarget ? "true" : "false");
+        });
+        const newSize = packBtn.dataset.packSize || "";
+        const newPrice = packBtn.dataset.packPrice || "";
+        const amountEl = card.querySelector(".suite-pack-amount");
+        const unitEl = card.querySelector(".suite-pack-unit");
+        if (amountEl) amountEl.textContent = newPrice;
+        if (unitEl) unitEl.textContent = newSize ? `/ ${newSize}` : "";
+        const quoteLink = card.querySelector(".suite-card__link");
+        if (quoteLink) {
+          quoteLink.dataset.quoteSize = newSize;
+          quoteLink.dataset.quotePrice = newPrice;
+          quoteLink.dataset.quoteRate = newSize && newPrice ? `${newSize} — ${newPrice}` : "Price on Request";
+        }
+        return;
+      }
+
       const link = e.target.closest(".suite-card__link");
       if (!link) return;
       const qCat = link.dataset.quoteCat || "";
       const qName = link.dataset.quoteName || "";
       const qRate = link.dataset.quoteRate || "";
       const qSvc = link.dataset.quoteSvc || "";
-      const qBook = link.dataset.quoteBook || "";
       const qOpt = link.dataset.quoteOpt || "";
 
       const quoteSel = document.getElementById("serviceTypeSel");
       if (quoteSel) {
-        let targetCalc = qSvc || "Interior Fresh Painting";
-        if (!qSvc) {
-          if (/Wood Polish|Woodtech|Duco|Melamine|Wonderwood|Lacquer|Stain/i.test(qCat + " " + qName)) targetCalc = "Wood Polish";
-          else if (/Texture/i.test(qCat) || /Allura|Momento|Ideaz|Trends/i.test(qName)) targetCalc = "Wall Texture";
-          else if (/Exterior/i.test(qCat)) targetCalc = "Exterior Fresh Painting";
-        }
+        const targetCalc = qSvc || "Interior Fresh Painting";
         if (Array.from(quoteSel.options).some(o => o.value === targetCalc)) {
           quoteSel.value = targetCalc;
           quoteSel.dispatchEvent(new Event("change"));
@@ -4277,17 +4611,19 @@ input[type=range]::-moz-range-thumb{
         }
       }
 
-      const svcSel = document.querySelector('#leadForm select[name="service"]');
-      if (svcSel) {
-        let targetSvc = qBook || "Interior Fresh Painting";
-        if (Array.from(svcSel.options).some(o => o.value === targetSvc)) {
-          svcSel.value = targetSvc;
-        }
+      const calcLines = document.getElementById("calcLines");
+      if (calcLines && qName) {
+        calcLines.textContent = qRate && qRate !== "Price on Request" ? `${qName} (${qRate})` : qName;
       }
 
-      const leadNote = document.querySelector("#leadForm .lead__note");
-      if (leadNote && qName) {
-        leadNote.textContent = qRate ? `Selected: ${qName} (${qRate}) · Instant WhatsApp quote` : `Selected: ${qName} · Instant WhatsApp quote`;
+      const waQuoteBtn = document.getElementById("waQuoteBtn");
+      if (waQuoteBtn && qName) {
+        const msg = [
+          "Hi VRM 360 Designs, I would like a quote for:",
+          `• Product: ${qName} (${qCat})`,
+          `• Selected Pack: ${qRate || "Price on Request"}`
+        ].join("\n");
+        waQuoteBtn.href = `https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(msg)}`;
       }
     });
 
